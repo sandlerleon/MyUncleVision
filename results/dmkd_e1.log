@@ -1,0 +1,54 @@
+{
+ "n_conditions": 66,
+ "mean_abs_error": 0.003656831166879643,
+ "max_abs_error": 0.016447397529196328,
+ "corr": 0.9993307926794958,
+ "lambda_crit_090": {
+  "4": 4.107249542250522,
+  "16": 1.9280789777106788,
+  "64": 1.380343982834086,
+  "384": 1.139887616755891
+ }
+} 153 s
+d= 4 ell= 0.00  meas 0.504 pred 0.500
+d= 4 ell= 0.50  meas 0.592 pred 0.582
+d= 4 ell= 1.00  meas 0.918 pred 0.911
+d= 4 ell= 1.50  meas 0.962 pred 0.960
+d= 4 ell= 2.00  meas 0.959 pred 0.961
+d= 4 ell= 3.00  meas 0.941 pred 0.932
+d= 4 ell= 4.00  meas 0.904 pred 0.890
+d= 4 ell= 6.00  meas 0.803 pred 0.806
+d= 4 ell= 8.00  meas 0.689 pred 0.701
+d= 4 ell=12.00  meas 0.507 pred 0.518
+d=16 ell= 0.00  meas 0.496 pred 0.500
+d=16 ell= 0.50  meas 0.662 pred 0.668
+d=16 ell= 1.00  meas 0.996 pred 0.995
+d=16 ell= 1.50  meas 0.998 pred 0.998
+d=16 ell= 2.00  meas 0.997 pred 0.998
+d=16 ell= 3.00  meas 0.991 pred 0.992
+d=16 ell= 4.00  meas 0.976 pred 0.977
+d=16 ell= 6.00  meas 0.935 pred 0.932
+d=16 ell= 8.00  meas 0.857 pred 0.844
+d=16 ell=12.00  meas 0.544 pred 0.540
+d=64 ell= 0.00  meas 0.498 pred 0.500
+d=64 ell= 0.50  meas 0.803 pred 0.805
+d=64 ell= 1.00  meas 1.000 pred 1.000
+d=64 ell= 1.50  meas 1.000 pred 1.000
+d=64 ell= 2.00  meas 0.999 pred 0.999
+d=64 ell= 3.00  meas 0.997 pred 0.998
+d=64 ell= 4.00  meas 0.994 pred 0.994
+d=64 ell= 6.00  meas 0.975 pred 0.973
+d=64 ell= 8.00  meas 0.932 pred 0.927
+d=64 ell=12.00  meas 0.585 pred 0.577
+rgg ell=0.5 deg=8.0 meas 0.801 pred 0.803
+rgg ell=1.0 deg=8.0 meas 0.980 pred 0.982
+rgg ell=2.0 deg=8.0 meas 0.990 pred 0.989
+rgg ell=3.0 deg=8.0 meas 0.972 pred 0.975
+rgg ell=4.0 deg=8.0 meas 0.951 pred 0.951
+rgg ell=6.0 deg=8.0 meas 0.940 pred 0.923
+knn ell=0.5 deg=8.0 meas 0.797 pred 0.799
+knn ell=1.0 deg=8.0 meas 0.976 pred 0.977
+knn ell=2.0 deg=8.0 meas 0.993 pred 0.991
+knn ell=3.0 deg=8.0 meas 0.976 pred 0.980
+knn ell=4.0 deg=8.0 meas 0.953 pred 0.958
+knn ell=6.0 deg=8.0 meas 0.943 pred 0.929
