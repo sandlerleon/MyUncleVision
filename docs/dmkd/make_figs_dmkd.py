@@ -141,8 +141,9 @@ def fig_loco():
         a.set_title("MVTec LOCO AD, " + ttl)
         a.set_ylim(0.4, 1.0)
     ax[0].set_ylabel("image AUROC")
-    ax[0].legend(frameon=False, fontsize=6, loc="lower left")
+    h, l = ax[0].get_legend_handles_labels()
     fig.tight_layout()
+    fig.legend(h, l, frameon=False, fontsize=6.5, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.06))
     save(fig, "fig_loco")
 
 

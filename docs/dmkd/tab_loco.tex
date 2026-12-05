@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\caption{MVTec LOCO AD, frozen test (freeze 2): image AUROC of logical (L) and structural (S) anomalies against good images per category, the mean worst-type AUROC over categories, and the paired difference DACF minus each method (category-stratified bootstrap, 95\% interval).}\label{tab:loco}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccccccccc}
+\toprule
+ & \multicolumn{2}{c}{BB} & \multicolumn{2}{c}{JB} & \multicolumn{2}{c}{PP} & \multicolumn{2}{c}{SB} & \multicolumn{2}{c}{SC} & Mean & DACF minus\\
+Method & L & S & L & S & L & S & L & S & L & S & worst & method\\
+\midrule
+DACF (declared) & 0.88 & 0.82 & 0.93 & 0.94 & 0.52 & 0.66 & 0.67 & 0.74 & 0.79 & 0.80 & 0.75 & \\
+DACF, patch channels only & 0.70 & 0.78 & 0.80 & 0.92 & 0.53 & 0.73 & 0.67 & 0.71 & 0.74 & 0.85 & 0.69 & \\
+min-$p$ F,P,C, global calibration & 0.74 & 0.90 & 0.78 & 0.90 & 0.51 & 0.72 & 0.51 & 0.84 & 0.77 & 0.87 & 0.66 & +0.08 [+0.04, +0.11]\\
+min-$p$ F,P,C,O, conditional & 0.73 & 0.79 & 0.80 & 0.92 & 0.52 & 0.67 & 0.66 & 0.71 & 0.74 & 0.85 & 0.69 & \\
+Fisher F,P,C, conditional & 0.70 & 0.79 & 0.77 & 0.90 & 0.50 & 0.75 & 0.65 & 0.73 & 0.73 & 0.84 & 0.67 & +0.07 [+0.04, +0.10]\\
+Cauchy F,P,C, conditional & 0.70 & 0.78 & 0.80 & 0.92 & 0.53 & 0.74 & 0.67 & 0.71 & 0.74 & 0.85 & 0.69 & +0.06 [+0.02, +0.08]\\
+max-rank(F, C) global [earlier study] & 0.65 & 0.85 & 0.70 & 0.87 & 0.54 & 0.80 & 0.52 & 0.83 & 0.75 & 0.84 & 0.63 & +0.11 [+0.08, +0.15]\\
+F alone (PatchCore-like) & 0.73 & 0.88 & 0.70 & 0.87 & 0.54 & 0.80 & 0.51 & 0.83 & 0.75 & 0.84 & 0.64 & +0.10 [+0.06, +0.13]\\
+P alone (positional) & 0.80 & 0.91 & 0.79 & 0.92 & 0.54 & 0.71 & 0.49 & 0.85 & 0.78 & 0.88 & 0.68 & +0.06 [+0.03, +0.09]\\
+C alone (contrast) & 0.43 & 0.52 & 0.58 & 0.57 & 0.53 & 0.54 & 0.58 & 0.63 & 0.49 & 0.48 & 0.52 & \\
+O alone (orientation) & 0.46 & 0.46 & 0.44 & 0.48 & 0.48 & 0.45 & 0.48 & 0.46 & 0.57 & 0.49 & 0.46 & \\
+G alone (global composition) & 0.93 & 0.76 & 0.91 & 0.86 & 0.50 & 0.61 & 0.62 & 0.81 & 0.78 & 0.70 & 0.69 & +0.06 [+0.03, +0.08]\\
+ECOD (patch tokens) & 0.54 & 0.53 & 0.37 & 0.47 & 0.45 & 0.67 & 0.59 & 0.59 & 0.51 & 0.55 & 0.49 & +0.25 [+0.22, +0.30]\\
+isolation forest (patch tokens) & 0.54 & 0.55 & 0.41 & 0.46 & 0.46 & 0.53 & 0.56 & 0.71 & 0.44 & 0.55 & 0.48 & +0.26 [+0.22, +0.31]\\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -30,7 +30,7 @@ def tab_test():
             ("ECOD (jet)", "ECOD (jet)"), ("PatchCore-like F (memory bank)", "F_bank alone (PatchCore-like)"), ("channel F (isolation forest)", "channel F_within"),
             ("channel C (contrast)", "channel C"), ("channel O (orientation)", "channel O")]
     out = ["\\begin{table*}[t]", "\\caption{Frozen synthetic test (freeze 1, 30 lattices per condition): per-type AP for feature (F), shuffled (S) and rotated (R) anomalies, pooled worst-type AP over the three primary conditions, and the paired difference DACF minus each method with 95\\% bootstrap interval.}\\label{tab:test}",
-           "\\centering\\footnotesize", "\\setlength{\\tabcolsep}{3.5pt}", "\\begin{tabular}{lccccccccccc}", "\\toprule",
+           "\\centering\\footnotesize", "\\setlength{\\tabcolsep}{3.5pt}", "\\resizebox{\\textwidth}{!}{\\begin{tabular}{lccccccccccc}", "\\toprule",
            " & \\multicolumn{3}{c}{G3} & \\multicolumn{3}{c}{G4} & \\multicolumn{3}{c}{G5, $\\kappa=4$} & Pooled & DACF minus\\\\",
            "Method & F & S & R & F & S & R & F & S & R & worst & method\\\\", "\\midrule"]
     for lab, k in rows:
@@ -40,7 +40,7 @@ def tab_test():
             cells += [f(ap["feature"]), f(ap["shuffle"]), f(ap["rotation"])]
         d = "" if k == "DACF" else (ci(t["dacf_minus"][k]) if k in t["dacf_minus"] else "")
         out.append("%s & %s & %s & %s\\\\" % (lab, " & ".join(cells), f(t["primary_pooled_worst"][k]), d))
-    out += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]
+    out += ["\\bottomrule", "\\end{tabular}}", "\\end{table*}"]
     return "\n".join(out)
 
 
@@ -105,7 +105,7 @@ def tab_loco():
     cats = list(lt["per_category"].keys())
     ab = {"breakfast_box": "BB", "juice_bottle": "JB", "pushpins": "PP", "screw_bag": "SB", "splicing_connectors": "SC"}
     out = ["\\begin{table*}[t]", "\\caption{MVTec LOCO AD, frozen test (freeze 2): image AUROC of logical (L) and structural (S) anomalies against good images per category, the mean worst-type AUROC over categories, and the paired difference DACF minus each method (category-stratified bootstrap, 95\\% interval).}\\label{tab:loco}",
-           "\\centering\\footnotesize", "\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{l" + "cc" * len(cats) + "cc}", "\\toprule",
+           "\\centering\\footnotesize", "\\setlength{\\tabcolsep}{3pt}", "\\resizebox{\\textwidth}{!}{\\begin{tabular}{l" + "cc" * len(cats) + "cc}", "\\toprule",
            " & " + " & ".join("\\multicolumn{2}{c}{%s}" % ab[c] for c in cats) + " & Mean & DACF minus\\\\", "Method & " + " & ".join(["L & S"] * len(cats)) + " & worst & method\\\\", "\\midrule"]
     for lab, k in rows:
         cells = []
@@ -114,7 +114,7 @@ def tab_loco():
             cells += [f(r["logical_anomalies"]), f(r["structural_anomalies"])]
         d = ci(lt["dacf_minus"][k]) if k in lt["dacf_minus"] else ""
         out.append("%s & %s & %s & %s\\\\" % (lab, " & ".join(cells), f(lt["mean"][k]["worst"]), d))
-    out += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]
+    out += ["\\bottomrule", "\\end{tabular}}", "\\end{table*}"]
     return "\n".join(out)
 
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.31)  5 DEC 2026 10:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.31)  5 DEC 2026 12:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -859,7 +859,9 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 20
 .
 
-(abstract.txt)
+(abstract.txt
+LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 1.
+)
 LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 20
 .
  (part_intro.tex
@@ -871,6 +873,9 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [2]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3]
 Underfull \hbox (badness 2269) in paragraph at lines 37--37
 \OT1/cmr/m/n/7 ([][]Roth et al.[][] [][]2022[][]; [][]Damm
  []
@@ -894,9 +899,6 @@ LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 44.
 ) (part_theory.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [3]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [4]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -907,19 +909,19 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 (part_method.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [7])
+ [7]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [8])
 (part_design.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [8]
+ [9]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [9])
+ [10])
 (part_synth.tex
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [10]
-<fig_law.png, id=488, 516.0078pt x 170.3163pt>
+<fig_law.png, id=514, 516.0078pt x 170.3163pt>
 File: fig_law.png Graphic file (type png)
 <use fig_law.png>
 Package pdftex.def Info: fig_law.png  used on input line 6.
@@ -927,13 +929,9 @@ Package pdftex.def Info: fig_law.png  used on input line 6.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [11 <./fig_law.png>] (tab_test.tex
-Overfull \hbox (67.49486pt too wide) in paragraph at lines 5--25
- [][] 
- []
-
-) (tab_secondary.tex)
-<fig_test.png, id=506, 516.7305pt x 162.8484pt>
+ [11]
+(tab_test.tex) (tab_secondary.tex)
+<fig_test.png, id=530, 516.7305pt x 162.8484pt>
 File: fig_test.png Graphic file (type png)
 <use fig_test.png>
 Package pdftex.def Info: fig_test.png  used on input line 21.
@@ -941,9 +939,8 @@ Package pdftex.def Info: fig_test.png  used on input line 21.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [12]
-(tab_e4.tex)
-<fig_orient.png, id=518, 516.7305pt x 177.5433pt>
+ [12 <./fig_law.png>] (tab_e4.tex)
+<fig_orient.png, id=545, 516.7305pt x 177.5433pt>
 File: fig_orient.png Graphic file (type png)
 <use fig_orient.png>
 Package pdftex.def Info: fig_orient.png  used on input line 31.
@@ -954,7 +951,26 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [13 <./fig_test.png>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [14 <./fig_orient.png>] (tab_e6.tex)) (part_real.tex) (part_discussion.tex)
+ [14 <./fig_orient.png>] (tab_e6.tex)) (part_real.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [15]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [16]
+(tab_loco.tex)
+<fig_loco.png, id=582, 516.7305pt x 185.9748pt>
+File: fig_loco.png Graphic file (type png)
+<use fig_loco.png>
+Package pdftex.def Info: fig_loco.png  used on input line 15.
+(pdftex.def)             Requested size: 372.0pt x 133.88756pt.
+) (part_discussion.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [17 <./fig_loco.png>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [18])
 
 Package hyperref Warning: Difference (4) between bookmark levels is greater 
 (hyperref)                than one, level fixed on input line 30.
@@ -962,7 +978,7 @@ Package hyperref Warning: Difference (4) between bookmark levels is greater
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [15]
+ [19]
 (part_appendix.tex
 
 Package hyperref Warning: Difference (3) between bookmark levels is greater 
@@ -975,17 +991,17 @@ Package hyperref Warning: Difference (2) between bookmark levels is greater
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [16])
+ [20])
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [21]
 (main.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [17]
+ [22]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [18]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [19]
+ [23]
 Underfull \hbox (badness 1609) in paragraph at lines 148--151
 []\OT1/cmr/m/n/10 Oquab M, Darcet T, Moutakanni T, et al (2024) DINOv2: learn-i
 ng robust
@@ -994,26 +1010,26 @@ ng robust
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [20])
+ [24])
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [21]
+ [25]
 (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: F59E10E31EA8BE5A8B33BCC211BAFD89;5965.
+(rerunfilecheck)             Checksum: E57C4EE0BA5AF0E2E2EE9B384B6BE479;7087.
  ) 
 Here is how much of TeX's memory you used:
- 12651 strings out of 467870
- 197823 string characters out of 5418838
- 632377 words of memory out of 5000000
- 41167 multiletter control sequences out of 15000+600000
- 658120 words of font info for 155 fonts, out of 8000000 for 9000
+ 12705 strings out of 467870
+ 198744 string characters out of 5418838
+ 632899 words of memory out of 5000000
+ 41206 multiletter control sequences out of 15000+600000
+ 662495 words of font info for 172 fonts, out of 8000000 for 9000
  1151 hyphenation exceptions out of 8191
- 90i,13n,93p,1620b,675s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,13n,93p,1718b,667s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
 mbx10.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
 nts/cm/cmbx12.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/publ
@@ -1027,28 +1043,31 @@ pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users
 :/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8
 .pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/c
 m/cmmi9.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
-fonts/cm/cmr10.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/pub
-lic/amsfonts/cm/cmr12.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/ty
-pe1/public/amsfonts/cm/cmr17.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/f
-onts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/Leon/AppData/Local/Programs/Mi
-KTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Leon/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Leon/AppData/Local
-/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/Leon/AppData
-/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss8.pfb><C:/Users/Leon/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Use
-rs/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb>
+fonts/cm/cmmib10.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cmextra/cmmib7.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Leon/AppData/Local/Programs/
+MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Leon/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/Leon/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/Leon/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Le
+on/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Us
+ers/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb>
 <C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cms
-y8.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
-/cm/cmsy9.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
-msfonts/cm/cmti10.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/
-public/amsfonts/cm/cmti9.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts
-/type1/public/amsfonts/cm/cmtt10.pfb><C:/Users/Leon/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/Leon/AppData/Local/
-Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam7.pfb><C:/Users/Leon/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (21 pages, 870676 bytes).
+s8.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
+/cm/cmsy10.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+amsfonts/cm/cmsy7.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/
+public/amsfonts/cm/cmsy8.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTe
+X/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/Leon/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/amsfonts/cm/cmti9.pfb><C:/Users/Leon/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Users/Leon/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Use
+rs/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam7
+.pfb><C:/Users/Leon/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/s
+ymbols/msbm10.pfb>
+Output written on main.pdf (25 pages, 999409 bytes).
 PDF statistics:
- 808 PDF objects out of 1000 (max. 8388607)
- 124 named destinations out of 1000 (max. 500000)
- 296 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 886 PDF objects out of 1000 (max. 8388607)
+ 136 named destinations out of 1000 (max. 500000)
+ 349 words of extra memory for PDF output out of 10000 (max. 10000000)
 

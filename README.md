@@ -7,7 +7,23 @@ Whole-slide histopathology is the first application; nothing in the code is spec
 Leon Sandler, Independent Researcher, sandler.leon@gmail.com, ORCID 0009-0007-4584-808X. MIT license (code); MyUncle is vendored under its own MIT license.
 Archived on Zenodo (all versions): software [10.5281/zenodo.24066260](https://doi.org/10.5281/zenodo.24066260), manuscript [10.5281/zenodo.24066256](https://doi.org/10.5281/zenodo.24066256).
 
-## Latest results (v1.0.0, simulated evidence)
+## Latest results (v2.0.0): detectability limits and calibrated multichannel fusion
+
+Study for *Data Mining and Knowledge Discovery* (manuscript in `docs/dmkd/`, modules `dmkd_theory`, `dmkd_e1`, `dmkd_core`, `dmkd_gen`, `dmkd_synth`, `dmkd_loco_extract`, `dmkd_loco`). Two prospectively frozen tests (git tags `dmkd-freeze-1`, `dmkd-freeze-2`; freeze files `results/dmkd_frozen.json`, `results/dmkd_loco_frozen.json`).
+
+| Result | Value |
+|---|---|
+| Contextual detectability law: AUROC of the neighbourhood contrast for rearranged sites = F_{d,d}(v_a/v_n), from the normal covariance alone (Theorem 1) | 66 simulated conditions (lattices, random geometric and kNN graphs): mean abs. error **0.004**, max 0.016 |
+| Rearrangements invisible in white and in very smooth backgrounds (non-monotone in correlation length) | d = 16: AUROC 0.50 (white), 1.00 (length 1.5), 0.54 (length 12) |
+| New orientation channel (Di Zenzo structure tensor vs. its surrounding annulus) on rotated patches, frozen test, against label-free predictions frozen beforehand | G3 **0.96** (pred. 0.995), G4 0.60 (pred. 0.61: isotropic background, nothing can detect), G5 0.92 (pred. 0.98) |
+| DACF (F, C, O channels, reference-calibrated, min-p) vs. the earlier study's rule max(IF, Shekhar), pooled worst-type AP | **0.33 vs 0.18** (+0.15 [+0.12, +0.17]) |
+| Same fusion with global instead of context-conditional calibration (declared criterion S4 **failed**) | 0.42: conditioning hurt on stationary backgrounds, helped on heterogeneous G2 |
+| False-alarm rate of the dependence-aware alarm at nominal 0.01 | 0.007 to 0.020 on held-out anomaly-free lattices |
+| MVTec LOCO AD, DINOv2 ViT-S/14, no training: mean worst-type (logical, structural) image AUROC | DACF **0.745** vs PatchCore-like 0.644 (+0.10 [+0.06, +0.13]); structural AUROC lower (0.79 vs 0.84); image alarms too liberal in 3 of 5 categories; far below trained state of the art |
+
+Reproduce: `python -m myuncle_vision.dmkd_e1`, `python -m myuncle_vision.dmkd_synth dev|freeze|test|e2|e4|e6|e8`, `python -m myuncle_vision.dmkd_loco_extract <loco_root> <cache>` then `python -m myuncle_vision.dmkd_loco check|freeze|test` (MVTec LOCO AD is CC BY-NC-SA 4.0 and is not redistributed; download it from MVTec).
+
+## Earlier results (v1.0.0, simulated evidence)
 
 **Rarity and local order are two complementary label-free channels** ([docs/TWO_CHANNEL.md](docs/TWO_CHANNEL.md); letter in `docs/prl/`):
 

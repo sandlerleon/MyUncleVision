@@ -546,6 +546,80 @@ def test_openslide_svs_backend_if_sample_present():
     assert p.shape == (224, 224, 3) and p.std() > 1
 
 
+# ------------------------------------------------------------------------------------------------ DMKD study (v2.0.0)
+def test_dmkd_contrast_law_limits():
+    """Theorem 1: white and constant-correlation fields give lambda = 1 for a deranged region; F_{d,d}(1) = 1/2"""
+    from myuncle_vision import dmkd_theory as TH
+    n = 8
+    yy, xx = np.divmod(np.arange(n * n), n)
+    nbrs = [np.array([((y + dy) % n) * n + (x + dx) % n for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0))]) for y, x in zip(yy, xx)]
+    w = [np.full(4, 0.25) for _ in nbrs]
+    src = np.arange(n * n)
+    reg = np.array([0, 1, 8, 9])
+    src[reg] = reg[[1, 2, 3, 0]]
+    for cov in (lambda a, b: (a == b).astype(float), lambda a, b: np.ones(np.broadcast(a, b).shape)):
+        v = TH.contrast_variance(src, nbrs, w, cov, 0.1)
+        assert np.allclose(v, v[0])
+    assert abs(TH.auroc_pair(1.0, 16) - 0.5) < 1e-12 and TH.auroc_pair(2.0, 64) > TH.auroc_pair(2.0, 16) > 0.5
+    assert 1.9 < TH.lambda_critical(16) < 1.96
+
+
+def test_dmkd_contrast_law_matches_simulation():
+    """the measured AUROC of the contrast on a simulated deranged region agrees with F_{d,d}(v_a / v_n)"""
+    from myuncle_vision import dmkd_e1 as E1
+    r = E1.lattice_job((24, 16, 1.5, 0.04, 6, 8, [11, 12, 13, 14]))
+    assert abs(r["measured"] - r["predicted"]) < 0.05
+
+
+def test_dmkd_structure_tensor_rotation_flips_z():
+    """Theorem 2(ii): a 90-degree rotation maps the doubled-angle tensor z to -z and keeps the trace"""
+    from myuncle_vision import dmkd_core as C
+    rng = np.random.default_rng(0)
+    U = rng.normal(size=(20, 20, 6))
+    J = C.structure_tensor(U, smooth=0)
+    Jr = C.structure_tensor(np.rot90(U).copy(), smooth=0)
+    Jb = np.rot90(J)                                                # tensor of the original, moved to the rotated positions
+    inner = (slice(2, -2), slice(2, -2))
+    assert np.allclose(Jr[..., 0][inner], Jb[..., 1][inner]) and np.allclose(Jr[..., 1][inner], Jb[..., 0][inner])
+    assert np.allclose(Jr[..., 2][inner], -Jb[..., 2][inner])
+
+
+def test_dmkd_calibration_and_fusion():
+    """conformal p-values are uniform-ish on the null; the dependence-aware alarm keeps its level; min-p ranking equals DACF ranking (Lemma 1)"""
+    from myuncle_vision import dmkd_core as C
+    rng = np.random.default_rng(1)
+    ref, ctx = rng.normal(size=20000), rng.uniform(size=20000)
+    for mode in ("global", "conditional"):
+        cal = C.Calibrator(ref, ctx, 5, mode)
+        p = cal.pvalue(rng.normal(size=20000), rng.uniform(size=20000))
+        assert abs(np.mean(p <= 0.05) - 0.05) < 0.01
+    z = rng.normal(size=(3, 40000))
+    z[1] = 0.7 * z[0] + 0.3 * z[1]
+    P = np.stack([C.Calibrator(z[k][:20000]).pvalue(z[k][20000:]) for k in range(3)])
+    nm = P[:, :10000].min(0)
+    pj = C.dacf_pvalue(P[:, 10000:], nm)
+    assert abs(np.mean(pj <= 0.05) - 0.05) < 0.01
+    a, b = C.fuse(P[:, 10000:], "minp"), C.fuse(P[:, 10000:], "dacf", nm)
+    assert np.all(np.diff(b[np.argsort(a, kind="stable")]) >= -1e-12)
+
+
+def test_dmkd_ecod_flags_tail_points():
+    from myuncle_vision import dmkd_core as C
+    rng = np.random.default_rng(2)
+    m = C.ECOD().fit(rng.normal(size=(5000, 4)))
+    s = m.score(np.array([[0, 0, 0, 0], [6, 6, 6, 6.0]]))
+    assert s[1] > s[0]
+
+
+def test_dmkd_generators_labels():
+    from myuncle_vision import dmkd_gen as DG
+    U, kind = DG.gen5(5, kappa=4.0, rot=2, flip=1, translate=1)
+    assert U.shape == (32, 32, 16) and np.allclose(np.linalg.norm(U, axis=-1), 1)
+    assert {1, 2, 3}.issubset(set(np.unique(kind)))
+    Uc = DG.clean("G5", 5, kappa=4.0)
+    assert set(np.unique(DG.gen5(5, kappa=4.0, prev_f=0, prev_a=0, rot=0, shuffle=False)[1])) == {0} and Uc.shape == U.shape
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for f in fns:

@@ -1,0 +1,86 @@
+breakfast_box {'patch-min FPC conditional': 0.7, 'patch-min FPC global': 0.745, 'patch-min FPCO conditional': 0.732, 'max-rank (F, C) global [KBS-style]': 0.65, 'fisher FPC conditional': 0.704, 'cauchy FPC conditional': 0.702, 'F alone (max patch)': 0.727, 'P alone (max patch)': 0.797, 'C alone (max patch)': 0.431, 'O alone (max patch)': 0.459, 'G alone (global kNN)': 0.757, 'DACF': 0.817, 'DACF (patch channels only)': 0.7, 'ECOD (patch tokens, max)': 0.531, 'isolation forest (patch tokens, max)': 0.543}
+juice_bottle {'patch-min FPC conditional': 0.805, 'patch-min FPC global': 0.784, 'patch-min FPCO conditional': 0.805, 'max-rank (F, C) global [KBS-style]': 0.701, 'fisher FPC conditional': 0.774, 'cauchy FPC conditional': 0.802, 'F alone (max patch)': 0.701, 'P alone (max patch)': 0.793, 'C alone (max patch)': 0.566, 'O alone (max patch)': 0.443, 'G alone (global kNN)': 0.858, 'DACF': 0.925, 'DACF (patch channels only)': 0.805, 'ECOD (patch tokens, max)': 0.375, 'isolation forest (patch tokens, max)': 0.414}
+pushpins {'patch-min FPC conditional': 0.527, 'patch-min FPC global': 0.512, 'patch-min FPCO conditional': 0.525, 'max-rank (F, C) global [KBS-style]': 0.538, 'fisher FPC conditional': 0.505, 'cauchy FPC conditional': 0.529, 'F alone (max patch)': 0.537, 'P alone (max patch)': 0.537, 'C alone (max patch)': 0.531, 'O alone (max patch)': 0.454, 'G alone (global kNN)': 0.505, 'DACF': 0.523, 'DACF (patch channels only)': 0.527, 'ECOD (patch tokens, max)': 0.454, 'isolation forest (patch tokens, max)': 0.458}
+screw_bag {'patch-min FPC conditional': 0.669, 'patch-min FPC global': 0.514, 'patch-min FPCO conditional': 0.662, 'max-rank (F, C) global [KBS-style]': 0.517, 'fisher FPC conditional': 0.65, 'cauchy FPC conditional': 0.673, 'F alone (max patch)': 0.506, 'P alone (max patch)': 0.494, 'C alone (max patch)': 0.584, 'O alone (max patch)': 0.46, 'G alone (global kNN)': 0.618, 'DACF': 0.671, 'DACF (patch channels only)': 0.669, 'ECOD (patch tokens, max)': 0.591, 'isolation forest (patch tokens, max)': 0.561}
+splicing_connectors {'patch-min FPC conditional': 0.738, 'patch-min FPC global': 0.769, 'patch-min FPCO conditional': 0.742, 'max-rank (F, C) global [KBS-style]': 0.747, 'fisher FPC conditional': 0.729, 'cauchy FPC conditional': 0.741, 'F alone (max patch)': 0.748, 'P alone (max patch)': 0.78, 'C alone (max patch)': 0.476, 'O alone (max patch)': 0.486, 'G alone (global kNN)': 0.703, 'DACF': 0.79, 'DACF (patch channels only)': 0.738, 'ECOD (patch tokens, max)': 0.507, 'isolation forest (patch tokens, max)': 0.444}
+DACF                                       logical 0.758 structural 0.794 worst 0.745 all 0.773
+patch-min FPCO conditional                 logical 0.693 structural 0.789 worst 0.693 all 0.735
+cauchy FPC conditional                     logical 0.689 structural 0.800 worst 0.689 all 0.739
+G alone (global kNN)                       logical 0.748 structural 0.748 worst 0.688 all 0.744
+patch-min FPC conditional                  logical 0.688 structural 0.798 worst 0.688 all 0.737
+DACF (patch channels only)                 logical 0.688 structural 0.798 worst 0.688 all 0.737
+P alone (max patch)                        logical 0.680 structural 0.855 worst 0.680 all 0.754
+fisher FPC conditional                     logical 0.672 structural 0.801 worst 0.672 all 0.730
+patch-min FPC global                       logical 0.665 structural 0.848 worst 0.665 all 0.744
+F alone (max patch)                        logical 0.644 structural 0.842 worst 0.644 all 0.730
+max-rank (F, C) global [KBS-style]         logical 0.631 structural 0.838 worst 0.631 all 0.721
+C alone (max patch)                        logical 0.523 structural 0.547 worst 0.518 all 0.535
+ECOD (patch tokens, max)                   logical 0.494 structural 0.563 worst 0.492 all 0.525
+isolation forest (patch tokens, max)       logical 0.484 structural 0.558 worst 0.484 all 0.515
+O alone (max patch)                        logical 0.487 structural 0.469 worst 0.460 all 0.479
+{
+ "F alone (max patch)": [
+  0.10149567707034728,
+  [
+   0.06431815808349024,
+   0.1339514253504152
+  ]
+ ],
+ "max-rank (F, C) global [KBS-style]": [
+  0.1146247824740159,
+  [
+   0.07781350919886151,
+   0.14857696010105756
+  ]
+ ],
+ "patch-min FPC global": [
+  0.08054929872766432,
+  [
+   0.04382858308566837,
+   0.11287749741978156
+  ]
+ ],
+ "P alone (max patch)": [
+  0.06480473533109965,
+  [
+   0.02894938081372179,
+   0.09473151798030645
+  ]
+ ],
+ "G alone (global kNN)": [
+  0.05723217153999842,
+  [
+   0.030259536725308206,
+   0.08188314372590093
+  ]
+ ],
+ "fisher FPC conditional": [
+  0.07306302837138037,
+  [
+   0.04152355004392212,
+   0.09996974997484112
+  ]
+ ],
+ "cauchy FPC conditional": [
+  0.05615321291716702,
+  [
+   0.024850260308791144,
+   0.08476337788132582
+  ]
+ ],
+ "ECOD (patch tokens, max)": [
+  0.2535939874990486,
+  [
+   0.21845983385616363,
+   0.3013202212929906
+  ]
+ ],
+ "isolation forest (patch tokens, max)": [
+  0.2610869745628408,
+  [
+   0.22198833121354658,
+   0.30677126911873437
+  ]
+ ]
+}
+{'L1': True, 'L2': True, 'L3': True}
