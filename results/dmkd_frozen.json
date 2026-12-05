@@ -1,0 +1,95 @@
+{
+ "created_utc": "2026-12-05 16:36:45",
+ "config": {
+  "k": 5,
+  "bank_sites": 10000,
+  "n_strata": 5,
+  "ctx_window": 15,
+  "o_rin": 3,
+  "o_rout": 7,
+  "o_variant": "full",
+  "f_channels": [
+   "F_within"
+  ]
+ },
+ "test_conditions": {
+  "G3 mixed (feature+shuffle+rotation)": {
+   "gen": "G3",
+   "kw": {
+    "rot": 2
+   },
+   "seed0": 70000
+  },
+  "G4 mixed (feature+shuffle+rotation)": {
+   "gen": "G4",
+   "kw": {
+    "rot": 2
+   },
+   "seed0": 71000
+  },
+  "G5 kappa=4 mixed (feature+shuffle+rotation)": {
+   "gen": "G5",
+   "kw": {
+    "kappa": 4.0,
+    "rot": 2
+   },
+   "seed0": 72000
+  },
+  "G1 (feature+shuffle)": {
+   "gen": "G1",
+   "kw": {
+    "s": 2.0,
+    "delta": 1.0,
+    "rot": 0
+   },
+   "seed0": 73000
+  },
+  "G2 (feature+shuffle)": {
+   "gen": "G2",
+   "kw": {
+    "rot": 0
+   },
+   "seed0": 74000
+  }
+ },
+ "primary_conditions": [
+  "G3 mixed (feature+shuffle+rotation)",
+  "G4 mixed (feature+shuffle+rotation)",
+  "G5 kappa=4 mixed (feature+shuffle+rotation)"
+ ],
+ "primary_types": [
+  "feature",
+  "shuffle",
+  "rotation"
+ ],
+ "primary_endpoint": "pooled worst-type AP (min over feature, shuffle, rotation of the per-type AP averaged over all lattices of the primary conditions)",
+ "comparators": [
+  "max(IF, Shekhar) [KBS stage-2]",
+  "minp FCO global",
+  "fisher FCO conditional",
+  "cauchy FCO conditional",
+  "minp FC conditional",
+  "contextual LOF",
+  "ECOD (jet)",
+  "isolation forest (jet)",
+  "F_bank alone (PatchCore-like)"
+ ],
+ "success_criteria": {
+  "S1": "DACF pooled worst-type AP over the three primary conditions exceeds max(IF, Shekhar) [KBS stage-2], paired 95% interval above zero",
+  "S2": "rotation AUROC of channel O within 0.10 of its plug-in prediction from anomaly-free lattices on each primary generator",
+  "S3": "DACF false-positive rate at alpha = 0.01 between 0.005 and 0.02 on held-out anomaly-free lattices of every test generator",
+  "S4": "conditional calibration does not reduce the pooled worst-type AP relative to global calibration of the same min-p fusion by more than 0.02"
+ },
+ "orientation_predictions": {
+  "G3 mixed (feature+shuffle+rotation)": 0.995505,
+  "G4 mixed (feature+shuffle+rotation)": 0.607315,
+  "G5 kappa=4 mixed (feature+shuffle+rotation)": 0.97837,
+  "G5 kappa=0": 0.60109,
+  "G5 kappa=1": 0.78113,
+  "G5 kappa=2": 0.913285,
+  "G5 kappa=8": 0.99519,
+  "G5 kappa=16": 0.99853
+ },
+ "code_sha256": "cd6310576ce95b02ceed46405eb60eb30d1ed8ad8325b487fc2ecf1d201b0c35",
+ "lattices_per_condition": 30
+}
