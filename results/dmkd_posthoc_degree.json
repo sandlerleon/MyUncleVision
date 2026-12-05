@@ -1,0 +1,104 @@
+{
+ "rows": [
+  {
+   "ell": "white",
+   "density": "uniform",
+   "raw_meas": 0.4967302069275753,
+   "raw_pred": 0.49984386505878203,
+   "norm_meas": 0.4956505847953217,
+   "norm_pred": 0.4999999999999999,
+   "deg_anom": 8.066666666666668,
+   "deg_norm": 7.965435222672066,
+   "n_graphs": 20
+  },
+  {
+   "ell": 1.5,
+   "density": "uniform",
+   "raw_meas": 0.9911507534862798,
+   "raw_pred": 0.9909778843082486,
+   "norm_meas": 0.99243842780027,
+   "norm_pred": 0.9923330804737729,
+   "deg_anom": 8.066666666666668,
+   "deg_norm": 7.965435222672066,
+   "n_graphs": 20
+  },
+  {
+   "ell": "constant",
+   "density": "uniform",
+   "raw_meas": 0.5008223684210527,
+   "raw_pred": 0.4998438650588768,
+   "norm_meas": 0.5008040935672515,
+   "norm_pred": 0.5000000000000954,
+   "deg_anom": 8.066666666666668,
+   "deg_norm": 7.965435222672066,
+   "n_graphs": 20
+  },
+  {
+   "ell": "white",
+   "density": "gradient-dense",
+   "raw_meas": 0.48859719410706254,
+   "raw_pred": 0.4976190387775238,
+   "norm_meas": 0.49090123144399467,
+   "norm_pred": 0.4999999999999999,
+   "deg_anom": 9.493055555555557,
+   "deg_norm": 8.841295546558703,
+   "n_graphs": 20
+  },
+  {
+   "ell": 1.5,
+   "density": "gradient-dense",
+   "raw_meas": 0.9875274122807015,
+   "raw_pred": 0.9860708175651961,
+   "norm_meas": 0.9904752867746289,
+   "norm_pred": 0.9894517695434526,
+   "deg_anom": 9.493055555555557,
+   "deg_norm": 8.841295546558703,
+   "n_graphs": 20
+  },
+  {
+   "ell": "constant",
+   "density": "gradient-dense",
+   "raw_meas": 0.48472714237516873,
+   "raw_pred": 0.49761903877748814,
+   "norm_meas": 0.4859599921277552,
+   "norm_pred": 0.49999999999996303,
+   "deg_anom": 9.493055555555557,
+   "deg_norm": 8.841295546558703,
+   "n_graphs": 20
+  },
+  {
+   "ell": "white",
+   "density": "kmix",
+   "raw_meas": 0.5756143162393162,
+   "raw_pred": 0.5820997488061435,
+   "norm_meas": 0.49240187809266767,
+   "norm_pred": 0.4999999999999999,
+   "deg_anom": 3.0,
+   "deg_norm": 7.6616902834008105,
+   "n_graphs": 20
+  },
+  {
+   "ell": 1.5,
+   "density": "kmix",
+   "raw_meas": 0.9865384615384617,
+   "raw_pred": 0.9849786287049376,
+   "norm_meas": 0.980263157894737,
+   "norm_pred": 0.9789342468869009,
+   "deg_anom": 3.0,
+   "deg_norm": 7.6616902834008105,
+   "n_graphs": 20
+  },
+  {
+   "ell": "constant",
+   "density": "kmix",
+   "raw_meas": 0.5847981331533962,
+   "raw_pred": 0.5820997488061792,
+   "norm_meas": 0.5026203328834907,
+   "norm_pred": 0.5000000000000382,
+   "deg_anom": 3.0,
+   "deg_norm": 7.6616902834008105,
+   "n_graphs": 20
+  }
+ ],
+ "note": "random geometric graphs (N=1024, mean degree 8, d=16, nugget 0.04, deranged region of 36 nodes); 'gradient-*' = node density rising 4-fold along x, region in the dense part; 'kmix' = kNN graph with k = 3 (left half, where the region lies) and k = 12 (right half); raw = S_i, norm = S_i / (1 + sum_j w_ij^2)"
+}

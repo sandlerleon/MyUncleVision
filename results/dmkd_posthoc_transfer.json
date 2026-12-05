@@ -1,0 +1,82 @@
+{
+ "breakfast_box": {
+  "d_eff": 18.067195175199007,
+  "local derangement 6x6": {
+   "measured": 0.7424004451913115,
+   "predicted": 0.7673566607233124,
+   "measured_sd": 0.18199021744888932,
+   "n_images": 62
+  },
+  "exchange of two 6x6 blocks": {
+   "measured": 0.6351440723383391,
+   "predicted": 0.625028598630307,
+   "measured_sd": 0.05541664455527289,
+   "n_images": 62
+  }
+ },
+ "juice_bottle": {
+  "d_eff": 13.614461136905682,
+  "local derangement 6x6": {
+   "measured": 0.8853874450582269,
+   "predicted": 0.8637398590444207,
+   "measured_sd": 0.0748700894650725,
+   "n_images": 54
+  },
+  "exchange of two 6x6 blocks": {
+   "measured": 0.6992025413552471,
+   "predicted": 0.6826030544340199,
+   "measured_sd": 0.06248870790557761,
+   "n_images": 54
+  }
+ },
+ "pushpins": {
+  "d_eff": 14.298191423356386,
+  "local derangement 6x6": {
+   "measured": 0.7712775311030027,
+   "predicted": 0.7838052206264355,
+   "measured_sd": 0.05998097893491263,
+   "n_images": 69
+  },
+  "exchange of two 6x6 blocks": {
+   "measured": 0.5925847776240128,
+   "predicted": 0.5965702695906806,
+   "measured_sd": 0.05805730750625409,
+   "n_images": 69
+  }
+ },
+ "screw_bag": {
+  "d_eff": 16.244971629853506,
+  "local derangement 6x6": {
+   "measured": 0.7838828095772541,
+   "predicted": 0.8284703848941838,
+   "measured_sd": 0.10177237243043992,
+   "n_images": 60
+  },
+  "exchange of two 6x6 blocks": {
+   "measured": 0.6084201995496544,
+   "predicted": 0.6299745242695736,
+   "measured_sd": 0.07470201363706397,
+   "n_images": 60
+  }
+ },
+ "splicing_connectors": {
+  "d_eff": 6.032369579684815,
+  "local derangement 6x6": {
+   "measured": 0.6725127905683461,
+   "predicted": 0.648462816145239,
+   "measured_sd": 0.1430017867781208,
+   "n_images": 60
+  },
+  "exchange of two 6x6 blocks": {
+   "measured": 0.6178173435637091,
+   "predicted": 0.5774156263038812,
+   "measured_sd": 0.06798290712676959,
+   "n_images": 60
+  }
+ },
+ "summary": {
+  "mean_abs_error": 0.022042553538495067,
+  "max_abs_error": 0.044587575316929695,
+  "note": "prediction from training images only: exact expectation of the contrast from uncentred second moments, F-law shape with the Satterthwaite effective dimension; measured on validation images with controlled rearrangements"
+ }
+}

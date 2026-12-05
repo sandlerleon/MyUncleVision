@@ -620,6 +620,18 @@ def test_dmkd_generators_labels():
     assert set(np.unique(DG.gen5(5, kappa=4.0, prev_f=0, prev_a=0, rot=0, shuffle=False)[1])) == {0} and Uc.shape == U.shape
 
 
+def test_dmkd_degree_normalised_contrast():
+    """Theorem 1 limits on unequal degrees: raw lambda = g_a / g_n, the degree-normalised contrast gives lambda = 1 (white field)"""
+    from myuncle_vision import dmkd_theory as TH
+    nbrs = [np.array([1, 2, 3]), np.array([0, 2, 3, 4, 5, 6, 7, 8]), np.array([0, 1]), np.array([0, 1])] + [np.array([1, 0]) for _ in range(5)]
+    w = [np.full(len(j), 1.0 / len(j)) for j in nbrs]
+    src = np.arange(9)
+    src[[0, 4]] = [4, 0]
+    v = TH.contrast_variance(src, nbrs, w, lambda a, b: (a == b).astype(float), 0.0)
+    g = np.array([1 + 1.0 / len(j) for j in nbrs])
+    assert np.allclose(v, g) and not np.allclose(v, v[0]) and np.allclose(v / g, 1.0)
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for f in fns:

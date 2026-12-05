@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{Post hoc (after freeze 2), MVTec LOCO AD: fusion rules given the same four channels as DACF (image statistics of F, P and C, and G), with global or position-conditional patch calibration. Mean image AUROC over the five categories; DACF minus each rule with category-stratified 95\% bootstrap interval.}\label{tab:matched}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Rule & Logical & Structural & Worst & DACF minus\\
+\midrule
+DACF (frozen; F,P,C conditional + G) & 0.758 & 0.794 & 0.745 & \\
+max-rank (F,P,C,G), global & 0.741 & 0.845 & 0.739 & +0.006 [$-$0.016, +0.030]\\
+min-p (F,P,C,G), global & 0.741 & 0.844 & 0.739 & +0.007 [$-$0.016, +0.031]\\
+Fisher (F,P,C,G), conditional & 0.746 & 0.818 & 0.738 & +0.008 [$-$0.009, +0.022]\\
+Fisher (F,P,C,G), global & 0.735 & 0.866 & 0.735 & +0.010 [$-$0.015, +0.034]\\
+max-rank (F,P,C,G), conditional & 0.747 & 0.791 & 0.732 & +0.013 [$-$0.000, +0.026]\\
+min-p (F,P,C,G), conditional & 0.746 & 0.791 & 0.731 & +0.014 [+0.001, +0.026]\\
+Cauchy (F,P,C,G), conditional & 0.730 & 0.793 & 0.728 & +0.017 [$-$0.002, +0.041]\\
+Cauchy (F,P,C,G), global & 0.727 & 0.852 & 0.727 & +0.018 [$-$0.012, +0.045]\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -26,7 +26,7 @@ def tab_test():
     P = ["G3 mixed (feature+shuffle+rotation)", "G4 mixed (feature+shuffle+rotation)", "G5 kappa=4 mixed (feature+shuffle+rotation)"]
     rows = [("DACF (declared: conditional, F,C,O)", "DACF"), ("min-$p$ F,C,O, global calibration", "minp FCO global"), ("Cauchy F,C,O, conditional", "cauchy FCO conditional"),
             ("Fisher F,C,O, conditional", "fisher FCO conditional"), ("min-$p$ F,C (no O), conditional", "minp FC conditional"),
-            ("max(IF, Shekhar) [earlier study]", "max(IF, Shekhar) [KBS stage-2]"), ("contextual LOF", "contextual LOF"), ("isolation forest (jet)", "isolation forest (jet)"),
+            ("max(IF, Shekhar) [two-channel fusion]", "max(IF, Shekhar) [KBS stage-2]"), ("contextual LOF", "contextual LOF"), ("isolation forest (jet)", "isolation forest (jet)"),
             ("ECOD (jet)", "ECOD (jet)"), ("PatchCore-like F (memory bank)", "F_bank alone (PatchCore-like)"), ("channel F (isolation forest)", "channel F_within"),
             ("channel C (contrast)", "channel C"), ("channel O (orientation)", "channel O")]
     out = ["\\begin{table*}[t]", "\\caption{Frozen synthetic test (freeze 1, 30 lattices per condition): per-type AP for feature (F), shuffled (S) and rotated (R) anomalies, pooled worst-type AP over the three primary conditions, and the paired difference DACF minus each method with 95\\% bootstrap interval.}\\label{tab:test}",
@@ -99,7 +99,7 @@ def tab_loco():
     lt = L("dmkd_loco_test.json")
     rows = [("DACF (declared)", "DACF"), ("DACF, patch channels only", "DACF (patch channels only)"), ("min-$p$ F,P,C, global calibration", "patch-min FPC global"),
             ("min-$p$ F,P,C,O, conditional", "patch-min FPCO conditional"), ("Fisher F,P,C, conditional", "fisher FPC conditional"), ("Cauchy F,P,C, conditional", "cauchy FPC conditional"),
-            ("max-rank(F, C) global [earlier study]", "max-rank (F, C) global [KBS-style]"), ("F alone (PatchCore-like)", "F alone (max patch)"), ("P alone (positional)", "P alone (max patch)"),
+            ("max-rank(F, C) global [two-channel fusion]", "max-rank (F, C) global [KBS-style]"), ("F alone (PatchCore-like)", "F alone (max patch)"), ("P alone (positional)", "P alone (max patch)"),
             ("C alone (contrast)", "C alone (max patch)"), ("O alone (orientation)", "O alone (max patch)"), ("G alone (global composition)", "G alone (global kNN)"),
             ("ECOD (patch tokens)", "ECOD (patch tokens, max)"), ("isolation forest (patch tokens)", "isolation forest (patch tokens, max)")]
     cats = list(lt["per_category"].keys())
@@ -118,9 +118,42 @@ def tab_loco():
     return "\n".join(out)
 
 
+def tab_matched():
+    m = L("dmkd_posthoc_matched.json")
+    lt = L("dmkd_loco_test.json")
+    rows = [("DACF (frozen; F,P,C conditional + G)", None)] + [(k.replace("F,P,C,G", "F,P,C,G,"), k) for k in sorted(m["mean"], key=lambda k: -m["mean"][k]["worst"])]
+    out = ["\\begin{table}[t]", "\\caption{Post hoc (after freeze 2), MVTec LOCO AD: fusion rules given the same four channels as DACF (image statistics of F, P and C, and G), with global or position-conditional patch calibration. Mean image AUROC over the five categories; DACF minus each rule with category-stratified 95\\% bootstrap interval.}\\label{tab:matched}",
+           "\\centering\\footnotesize", "\\begin{tabular}{lcccc}", "\\toprule", "Rule & Logical & Structural & Worst & DACF minus\\\\", "\\midrule"]
+    for lab, k in rows:
+        if k is None:
+            v = lt["mean"]["DACF"]
+            out.append("%s & %s & %s & %s & \\\\" % (lab, f(v["logical_anomalies"], 3), f(v["structural_anomalies"], 3), f(v["worst"], 3)))
+            continue
+        v = m["mean"][k]
+        e, (lo, hi) = m["dacf_minus"][k]
+        sg = lambda x: ("+" if x >= 0 else "$-$") + "%.3f" % abs(x)
+        out.append("%s & %s & %s & %s & %s [%s, %s]\\\\" % (lab.replace("F,P,C,G,", "(F,P,C,G),"), f(v["logical_anomalies"], 3), f(v["structural_anomalies"], 3), f(v["worst"], 3), sg(e), sg(lo), sg(hi)))
+    out += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
+    return "\n".join(out)
+
+
+def tab_transfer():
+    t = L("dmkd_posthoc_transfer.json")
+    names = {"breakfast_box": "breakfast box", "juice_bottle": "juice bottle", "pushpins": "pushpins", "screw_bag": "screw bag", "splicing_connectors": "splicing connectors"}
+    out = ["\\begin{table}[t]", "\\caption{Post hoc transfer of Theorem~\\ref{thm:law} to DINOv2 embeddings of anomaly-free MVTec LOCO AD validation images: AUROC of the contrast for controlled rearrangements, measured, and predicted from training images only (exact first moment of the contrast, $F$-law shape with the Satterthwaite effective dimension $d_{\\mathrm{eff}}$).}\\label{tab:transfer}",
+           "\\centering\\footnotesize", "\\begin{tabular}{lccccc}", "\\toprule", " & & \\multicolumn{2}{c}{Local derangement $6\\times6$} & \\multicolumn{2}{c}{Exchange of two blocks}\\\\",
+           "Category & $d_{\\mathrm{eff}}$ & Measured & Predicted & Measured & Predicted\\\\", "\\midrule"]
+    for c, nm in names.items():
+        v = t[c]
+        a, b = v["local derangement 6x6"], v["exchange of two 6x6 blocks"]
+        out.append("%s & %.1f & %s & %s & %s & %s\\\\" % (nm, v["d_eff"], f(a["measured"]), f(a["predicted"]), f(b["measured"]), f(b["predicted"])))
+    out += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     import sys
-    parts = {"test": tab_test, "secondary": tab_secondary, "e4": tab_e4, "e6": tab_e6, "loco": tab_loco}
+    parts = {"test": tab_test, "secondary": tab_secondary, "e4": tab_e4, "e6": tab_e6, "loco": tab_loco, "matched": tab_matched, "transfer": tab_transfer}
     for nm in (sys.argv[1:] or parts):
         try:
             s = parts[nm]()

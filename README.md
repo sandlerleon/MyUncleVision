@@ -7,7 +7,7 @@ Whole-slide histopathology is the first application; nothing in the code is spec
 Leon Sandler, Independent Researcher, sandler.leon@gmail.com, ORCID 0009-0007-4584-808X. MIT license (code); MyUncle is vendored under its own MIT license.
 Archived on Zenodo (all versions): software [10.5281/zenodo.24066260](https://doi.org/10.5281/zenodo.24066260), manuscript [10.5281/zenodo.24066256](https://doi.org/10.5281/zenodo.24066256).
 
-## Latest results (v2.0.0): detectability limits and calibrated multichannel fusion
+## Latest results (v2.0.1): detectability limits and calibrated multichannel fusion
 
 Study for *Data Mining and Knowledge Discovery* (manuscript in `docs/dmkd/`, modules `dmkd_theory`, `dmkd_e1`, `dmkd_core`, `dmkd_gen`, `dmkd_synth`, `dmkd_loco_extract`, `dmkd_loco`). Two prospectively frozen tests (git tags `dmkd-freeze-1`, `dmkd-freeze-2`; freeze files `results/dmkd_frozen.json`, `results/dmkd_loco_frozen.json`).
 
@@ -20,6 +20,8 @@ Study for *Data Mining and Knowledge Discovery* (manuscript in `docs/dmkd/`, mod
 | Same fusion with global instead of context-conditional calibration (declared criterion S4 **failed**) | 0.42: conditioning hurt on stationary backgrounds, helped on heterogeneous G2 |
 | False-alarm rate of the dependence-aware alarm at nominal 0.01 | 0.007 to 0.020 on held-out anomaly-free lattices |
 | MVTec LOCO AD, DINOv2 ViT-S/14, no training: mean worst-type (logical, structural) image AUROC | DACF **0.745** vs PatchCore-like 0.644 (+0.10 [+0.06, +0.13]); structural AUROC lower (0.79 vs 0.84); image alarms too liberal in 3 of 5 categories; far below trained state of the art |
+
+**v2.0.1 (post hoc, after both freezes; `dmkd_posthoc`):** (1) unequal graph degrees bias the raw contrast (white field, k = 3 vs 12: AUROC 0.58, predicted 0.58); the degree-normalised contrast S/(1 + sum w^2) stays at chance (0.49); (2) MVTec LOCO AD with the SAME four channels (F, P, C, G): every fusion rule reaches 0.727 to 0.739 worst-type AUROC vs 0.745 for DACF, so the real-data gain comes from the channel set, not the fusion rule; (3) the detectability law transfers approximately to DINOv2 embeddings: controlled rearrangements of validation images predicted from training images within 0.045 (mean 0.022), effective dimension 6 to 18. The theory section was also corrected (degree-matched limits and exchangeability, product assumption of the complementarity bound without an equality claim, orientation theorem split into impossibility / exact prediction under stated assumptions / approximate corollary with tie correction, d_eff as a moment-matched approximation).
 
 Reproduce: `python -m myuncle_vision.dmkd_e1`, `python -m myuncle_vision.dmkd_synth dev|freeze|test|e2|e4|e6|e8`, `python -m myuncle_vision.dmkd_loco_extract <loco_root> <cache>` then `python -m myuncle_vision.dmkd_loco check|freeze|test` (MVTec LOCO AD is CC BY-NC-SA 4.0 and is not redistributed; download it from MVTec).
 

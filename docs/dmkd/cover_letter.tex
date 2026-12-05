@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=2.3cm]{geometry}
+\usepackage[margin=1.9cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{xurl}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -22,13 +22,13 @@ I submit the enclosed manuscript for consideration as a regular paper. It addres
 
 The main contributions are:
 \begin{itemize}\itemsep2pt
-\item A contextual detectability law: on Gaussian fields over arbitrary graphs, the AUROC of the neighbourhood-contrast statistic for rearranged observations is $F_{d,d}(\lambda)$, with $\lambda$ a variance ratio computable from anomaly-free data. It predicted 66 simulated conditions on lattices and irregular graphs within 0.016 and shows that rearrangements are undetectable both in incoherent and in very smooth backgrounds.
-\item An identifiability theorem for orientation anomalies and a structure-tensor channel whose AUROC is predicted from anomaly-free data; in a prospectively frozen test it detected rotated patches that no method detected before, and failed exactly where the theory predicted failure.
-\item A complementarity budget bounding what fusion can add, and a ranking-invariance result separating what dependence modelling and context conditioning can contribute.
-\item A calibrated multichannel detector, evaluated in two prospectively frozen tests on five synthetic generators and on MVTec LOCO AD against isolation forests, contextual LOF, ECOD, nearest-neighbour memory banks and $p$-value combination rules; on MVTec LOCO AD, without training, it raised the worst-type AUROC from 0.64 (feature channel alone) to 0.75.
+\item A contextual detectability law: on Gaussian fields over arbitrary graphs, the AUROC of the neighbourhood-contrast statistic for rearranged observations is $F_{d,d}(\lambda)$, with $\lambda$ a variance ratio computable from anomaly-free data. It predicted 66 simulated conditions on lattices and irregular graphs within 0.016, and controlled rearrangements of real DINOv2 embeddings within 0.045. In the incoherent and perfectly smooth limits the field is exchangeable and rearrangements are undetectable by any detector; on graphs with unequal degrees a degree-normalised contrast removes a degree bias.
+\item An identifiability theorem for orientation anomalies and a structure-tensor channel whose AUROC is predicted from anomaly-free data; in a prospectively frozen test it detected rotated patches that no comparator detected, and showed low discrimination in the regime predicted to have weak detectability.
+\item A complementarity bound on what fusion can add, and a ranking-invariance result separating what dependence modelling and context conditioning can contribute.
+\item A calibrated multichannel detector, evaluated in two prospectively frozen tests on five synthetic generators and on MVTec LOCO AD against isolation forests, contextual LOF, ECOD, nearest-neighbour memory banks and $p$-value combination rules. On MVTec LOCO AD, without training, it raised the worst-type AUROC from 0.64 (feature channel alone) to 0.75; a post hoc comparison on matched channels attributes this gain to the choice of channels rather than of the fusion rule.
 \end{itemize}
 
-Negative results are reported as such, including a declared criterion that failed (context-conditional calibration lowered ranking performance on stationary backgrounds). An earlier, more limited version of this work was submitted to \emph{Knowledge-Based Systems} and declined at the editorial stage without review; the present manuscript is a substantially extended study with new theory, a new channel, a reference-calibrated method and a real-data evaluation. Code, freeze files and results are openly available (\url{https://github.com/sandlerleon/MyUncleVision}, archived at \url{https://doi.org/10.5281/zenodo.24066260}). The manuscript is not under consideration elsewhere. I am the sole author, have no competing interests, and received no funding. Generative AI use (Claude, Anthropic, for code assistance, figures and language editing) is disclosed in the manuscript; I take full responsibility for the content.
+Negative results are reported as such, including a declared criterion that failed (context-conditional calibration lowered ranking performance on stationary backgrounds), the cost of fusion on structural anomalies, and imperfect transfer of alarm calibration. Code, freeze files and results are openly available at \url{https://github.com/sandlerleon/MyUncleVision} (release v2.0.1) and archived on Zenodo (\url{https://doi.org/10.5281/zenodo.24066260}). The manuscript is not under consideration elsewhere. I am the sole author, have no competing interests, and received no funding. Generative AI use (Claude, Anthropic, for code assistance, figures and language editing) is disclosed in the manuscript; I take full responsibility for the content.
 
 Thank you for considering the manuscript.
 

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{Post hoc transfer of Theorem~\ref{thm:law} to DINOv2 embeddings of anomaly-free MVTec LOCO AD validation images: AUROC of the contrast for controlled rearrangements, measured, and predicted from training images only (exact first moment of the contrast, $F$-law shape with the Satterthwaite effective dimension $d_{\mathrm{eff}}$).}\label{tab:transfer}
+\centering\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{Local derangement $6\times6$} & \multicolumn{2}{c}{Exchange of two blocks}\\
+Category & $d_{\mathrm{eff}}$ & Measured & Predicted & Measured & Predicted\\
+\midrule
+breakfast box & 18.1 & 0.74 & 0.77 & 0.64 & 0.63\\
+juice bottle & 13.6 & 0.89 & 0.86 & 0.70 & 0.68\\
+pushpins & 14.3 & 0.77 & 0.78 & 0.59 & 0.60\\
+screw bag & 16.2 & 0.78 & 0.83 & 0.61 & 0.63\\
+splicing connectors & 6.0 & 0.67 & 0.65 & 0.62 & 0.58\\
+\bottomrule
+\end{tabular}
+\end{table}
