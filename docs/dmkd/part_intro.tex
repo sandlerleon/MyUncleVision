@@ -1,0 +1,45 @@
+\section{Introduction}\label{sec:intro}
+Much data that is mined for anomalies is structured: the patch embeddings of an image produced by a pretrained network, the feature vectors of a sensor array, the attributes of the nodes of a spatial graph. Most unsupervised detectors nevertheless score each observation by how rare its vector is, by distances to a memory of normal embeddings \citep{Roth2022,Damm2025}, by density or isolation \citep{Breunig2000,Liu2008} or by tail probabilities \citep{Li2020COPOD,Li2023ECOD}. Such scores cannot see an anomaly made of ordinary vectors in the wrong places, and benchmarks of logical anomalies in images show that such anomalies matter in practice \citep{Bergmann2022}. Contextual and spatial outlier scores compare an observation with its neighbours instead \citep{Shekhar2003,Song2007,Schubert2014}, and outlier ensembles combine detectors \citep{Aggarwal2015,Zimek2014}. What is missing is a statement of \emph{when} a given kind of structured anomaly is detectable at all, from which representation, and what a combination of detectors can and cannot add. Without such a statement, a detector that fails on a data set cannot be told apart from an anomaly that no detector could find, and adding a channel cannot be justified except by trial.
+
+This paper addresses that gap for structured embedding data. Its research questions are:
+\begin{description}
+\item[RQ1 (detectability)] Under what statistical and structural conditions are feature, contextual and orientation anomalies identifiable, and can detectability be predicted from anomaly-free data?
+\item[RQ2 (complementarity)] How much can combining channels add, and does a theoretical measure of joint distinguishability track the benefit observed?
+\item[RQ3 (fusion)] Does calibrating channels against anomaly-free references, conditionally on context and with dependence-aware alarm thresholds, improve detection and false-alarm control?
+\item[RQ4 (generalisation)] Do the conditions and the fused detector transfer from controlled generators, evaluated under prospectively frozen protocols, to real images?
+\end{description}
+
+\textbf{Contributions.}
+(i) A \emph{contextual detectability law} (Theorem~\ref{thm:law}): for Gaussian fields on arbitrary graphs, the AUROC of the neighbourhood-contrast statistic for rearranged sites is $F_{d,d}(\lambda)$, with $\lambda$ a variance ratio computable from the normal covariance and the geometry of the anomaly. It implies that rearrangements are undetectable both in incoherent and in very coherent backgrounds, quantifies the roles of dimension, noise, region size and connectivity, and predicted 66 simulated conditions on lattices and irregular graphs with a mean absolute AUROC error of 0.004.
+(ii) An \emph{orientation identifiability theorem} (Theorem~\ref{thm:orient}): rotated patches are undetectable by any local detector when the normal data have no orientation order at the scale of the context; when they do, a structure-tensor channel detects them, with an AUROC predicted from anomaly-free data alone. In a prospectively frozen test the new channel detected rotated patches that no detector of our earlier study found (AUROC 0.96 against a frozen prediction of 0.995), and failed where the theory predicted failure (0.60 against 0.61).
+(iii) A \emph{complementarity budget} (Proposition~\ref{prop:budget}) bounding what fusion can add by the evidence of the weaker anomaly type, and a ranking-invariance lemma separating what dependence modelling and context conditioning can contribute.
+(iv) A \emph{calibrated multichannel detector} (DACF) and its evaluation in two prospectively frozen tests, on five synthetic generators and on the five categories of MVTec LOCO AD \citep{Bergmann2022}, with comparisons against isolation forests, contextual LOF, ECOD, nearest-neighbour memory banks and $p$-value combination rules, including the failures of the method.
+
+All negative results are reported: context-conditional calibration lowered the ranking performance on stationary backgrounds and helped only on heterogeneous ones; the orientation channel responds to legitimate orientation boundaries; and the method is a training-free analysis tool, not a state-of-the-art image inspection system. Section~\ref{sec:related} reviews related work, Section~\ref{sec:problem} formulates the problem, Section~\ref{sec:theory} gives the theory, Section~\ref{sec:method} the method, Section~\ref{sec:design} the experimental protocol, Sections~\ref{sec:synth} and~\ref{sec:real} the results, and Section~\ref{sec:discussion} their limits.
+
+\section{Related work}\label{sec:related}
+\textbf{Feature-space detection.} Classical detectors score vectors by local density \citep{Breunig2000}, isolation \citep{Liu2008} or empirical tail probabilities, as in COPOD and ECOD \citep{Li2020COPOD,Li2023ECOD}; surveys and benchmarks cover the many variants and their evaluation \citep{Chandola2009,Aggarwal2017,Ruff2021,Pang2021,Campos2016}. On images, nearest-neighbour distances of patch embeddings to a memory bank of normal patches are the basis of strong training-free detectors \citep{Roth2022,Defard2021}, and DINOv2 features \citep{Oquab2024} make them competitive with little data \citep{Damm2025}. These are the feature channel of our taxonomy, and Proposition~\ref{prop:blind} states what they cannot see.
+
+\textbf{Spatial, contextual and logical anomalies.} Spatial outlier statistics compare an attribute with the aggregate of its neighbours \citep{Shekhar2003}; conditional anomaly detection models behavioural given contextual attributes \citep{Song2007}; \citet{Schubert2014} unify local outlier methods by their notion of locality; anomaly detection on attributed graphs is surveyed by \citet{Ma2023}. Logical anomalies in images, such as missing, misplaced or miscounted parts, have their own benchmark \citep{Bergmann2022} and models trained for them \citep{Batzner2024}. Our contextual and positional channels are classical; the contribution is the law that says when they can work.
+
+\textbf{Detection theory for structured anomalies.} The detectability of anomalous clusters in networks and of combinatorial alternatives has been characterised in minimax terms for elevated means \citep{AriasCastro2011,AddarioBerry2010}, and scan statistics detect spatial clusters of elevated rates \citep{Kulldorff1997}. These results concern anomalies that change the marginal level of a signal. Rearrangements and rotations leave every marginal unchanged; their detectability depends on the covariance of the normal field, which geostatistics describes by the variogram \citep{Matheron1963,Cressie1993}. To our knowledge, the closed-form law of Theorem~\ref{thm:law} and the identifiability condition of Theorem~\ref{thm:orient} have not been stated before; the tools they use (Gaussian quadratic forms, $F$ distributions, Bhattacharyya bounds \citep{Kailath1967}, structure tensors \citep{DiZenzo1986,Kass1987}) are standard.
+
+\textbf{Combining detectors and calibrating alarms.} Outlier ensembles combine scores by maximum, average or rank \citep{Aggarwal2015,Zimek2014}, which requires calibration to a common scale \citep{Kriegel2011}. Conformal $p$-values provide that scale with finite-sample validity, including Mondrian (category-conditional) variants \citep{Vovk2005,Bates2023}, and $p$-values can be combined under dependence by averaging \citep{Vovk2020} or by the Cauchy combination \citep{Liu2020Cauchy}. COPOD uses copulas, but to model the dependence between the coordinates of one observation, not between detectors \citep{Li2020COPOD}. DACF combines established pieces; Table~\ref{tab:novelty} states what is and is not claimed.
+
+\begin{table}[t]
+\caption{Positioning against the closest work. \checkmark: provided; --: not provided.}\label{tab:novelty}
+\centering\footnotesize
+\begin{tabular}{p{3.6cm}ccccc}
+\toprule
+ & Feature & Context & Orientation & Detectability & Calibrated\\
+ & channel & channel & channel & theory & alarms\\
+\midrule
+PatchCore / AnomalyDINO \citep{Roth2022,Damm2025} & \checkmark & -- & -- & -- & --\\
+Spatial outlier statistics \citep{Shekhar2003,Schubert2014} & -- & \checkmark & -- & -- & --\\
+COPOD / ECOD \citep{Li2020COPOD,Li2023ECOD} & \checkmark & -- & -- & -- & tail prob.\\
+Conformal outlier tests \citep{Bates2023} & any & any & -- & -- & \checkmark\\
+Cluster-detection theory \citep{AriasCastro2011} & -- & -- & -- & mean shifts & --\\
+This paper & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+\bottomrule
+\end{tabular}
+\end{table}

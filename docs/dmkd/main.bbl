@@ -1,0 +1,210 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Addario-Berry et~al.(2010)Addario-Berry, Broutin, Devroye, and
+  Lugosi}]{AddarioBerry2010}
+Addario-Berry L, Broutin N, Devroye L, et~al (2010) On combinatorial testing
+  problems. The Annals of Statistics 38(5):3063--3092. \doi{10.1214/10-AOS817}
+
+\bibitem[{Aggarwal(2017)}]{Aggarwal2017}
+Aggarwal CC (2017) Outlier Analysis, 2nd edn. Springer, Cham,
+  \doi{10.1007/978-3-319-47578-3}
+
+\bibitem[{Aggarwal and Sathe(2015)}]{Aggarwal2015}
+Aggarwal CC, Sathe S (2015) Theoretical foundations and algorithms for outlier
+  ensembles. ACM SIGKDD Explorations Newsletter 17(1):24--47.
+  \doi{10.1145/2830544.2830549}
+
+\bibitem[{Arias-Castro et~al.(2011)Arias-Castro, Cand{\`e}s, and
+  Durand}]{AriasCastro2011}
+Arias-Castro E, Cand{\`e}s EJ, Durand A (2011) Detection of an anomalous
+  cluster in a network. The Annals of Statistics 39(1):278--304.
+  \doi{10.1214/10-AOS839}
+
+\bibitem[{Bates et~al.(2023)Bates, Cand{\`e}s, Lei, Romano, and
+  Sesia}]{Bates2023}
+Bates S, Cand{\`e}s E, Lei L, et~al (2023) Testing for outliers with conformal
+  p-values. The Annals of Statistics 51(1):149--178. \doi{10.1214/22-AOS2244}
+
+\bibitem[{Batzner et~al.(2024)Batzner, Heckler, and K{\"o}nig}]{Batzner2024}
+Batzner K, Heckler L, K{\"o}nig R (2024) {EfficientAD}: accurate visual anomaly
+  detection at millisecond-level latencies. In: 2024 IEEE/CVF Winter Conference
+  on Applications of Computer Vision (WACV), pp 127--137,
+  \doi{10.1109/WACV57701.2024.00020}
+
+\bibitem[{Bergmann et~al.(2022)Bergmann, Batzner, Fauser, Sattlegger, and
+  Steger}]{Bergmann2022}
+Bergmann P, Batzner K, Fauser M, et~al (2022) Beyond dents and scratches:
+  logical constraints in unsupervised anomaly detection and localization.
+  International Journal of Computer Vision 130(4):947--969.
+  \doi{10.1007/s11263-022-01578-9}
+
+\bibitem[{Breunig et~al.(2000)Breunig, Kriegel, Ng, and Sander}]{Breunig2000}
+Breunig MM, Kriegel HP, Ng RT, et~al (2000) {LOF}: identifying density-based
+  local outliers. In: Proceedings of the 2000 ACM SIGMOD International
+  Conference on Management of Data, pp 93--104, \doi{10.1145/342009.335388}
+
+\bibitem[{Campos et~al.(2016)Campos, Zimek, Sander, Campello, Micenkov{\'a},
+  Schubert, Assent, and Houle}]{Campos2016}
+Campos GO, Zimek A, Sander J, et~al (2016) On the evaluation of unsupervised
+  outlier detection: measures, datasets, and an empirical study. Data Mining
+  and Knowledge Discovery 30(4):891--927. \doi{10.1007/s10618-015-0444-8}
+
+\bibitem[{Chandola et~al.(2009)Chandola, Banerjee, and Kumar}]{Chandola2009}
+Chandola V, Banerjee A, Kumar V (2009) Anomaly detection: a survey. ACM
+  Computing Surveys 41(3):1--58. \doi{10.1145/1541880.1541882}
+
+\bibitem[{Cressie(1993)}]{Cressie1993}
+Cressie NAC (1993) Statistics for Spatial Data, revised edn. Wiley, New York,
+  \doi{10.1002/9781119115151}
+
+\bibitem[{Damm et~al.(2025)Damm, Laszkiewicz, Lederer, and Fischer}]{Damm2025}
+Damm S, Laszkiewicz M, Lederer J, et~al (2025) {AnomalyDINO}: boosting
+  patch-based few-shot anomaly detection with {DINOv2}. In: 2025 IEEE/CVF
+  Winter Conference on Applications of Computer Vision (WACV), pp 1319--1329,
+  \doi{10.1109/WACV61041.2025.00136}
+
+\bibitem[{Davis and Goadrich(2006)}]{Davis2006}
+Davis J, Goadrich M (2006) The relationship between precision-recall and {ROC}
+  curves. In: Proceedings of the 23rd International Conference on Machine
+  Learning, pp 233--240, \doi{10.1145/1143844.1143874}
+
+\bibitem[{Defard et~al.(2021)Defard, Setkov, Loesch, and Audigier}]{Defard2021}
+Defard T, Setkov A, Loesch A, et~al (2021) {PaDiM}: a patch distribution
+  modeling framework for anomaly detection and localization. In: Pattern
+  Recognition. ICPR International Workshops and Challenges, Lecture Notes in
+  Computer Science, vol 12664. Springer, pp 475--489,
+  \doi{10.1007/978-3-030-68799-1_35}
+
+\bibitem[{Di~Zenzo(1986)}]{DiZenzo1986}
+Di~Zenzo S (1986) A note on the gradient of a multi-image. Computer Vision,
+  Graphics, and Image Processing 33(1):116--125.
+  \doi{10.1016/0734-189X(86)90223-9}
+
+\bibitem[{Efron and Tibshirani(1994)}]{Efron1994}
+Efron B, Tibshirani RJ (1994) An Introduction to the Bootstrap. Chapman and
+  Hall/CRC, New York, \doi{10.1201/9780429246593}
+
+\bibitem[{Kailath(1967)}]{Kailath1967}
+Kailath T (1967) The divergence and {Bhattacharyya} distance measures in signal
+  selection. IEEE Transactions on Communication Technology 15(1):52--60.
+  \doi{10.1109/TCOM.1967.1089532}
+
+\bibitem[{Kass and Witkin(1987)}]{Kass1987}
+Kass M, Witkin A (1987) Analyzing oriented patterns. Computer Vision, Graphics,
+  and Image Processing 37(3):362--385. \doi{10.1016/0734-189X(87)90043-0}
+
+\bibitem[{Kriegel et~al.(2011)Kriegel, Kr{\"o}ger, Schubert, and
+  Zimek}]{Kriegel2011}
+Kriegel HP, Kr{\"o}ger P, Schubert E, et~al (2011) Interpreting and unifying
+  outlier scores. In: Proceedings of the 2011 SIAM International Conference on
+  Data Mining, pp 13--24, \doi{10.1137/1.9781611972818.2}
+
+\bibitem[{Kulldorff(1997)}]{Kulldorff1997}
+Kulldorff M (1997) A spatial scan statistic. Communications in Statistics --
+  Theory and Methods 26(6):1481--1496. \doi{10.1080/03610929708831995}
+
+\bibitem[{Le~Cam(1986)}]{LeCam1986}
+Le~Cam L (1986) Asymptotic Methods in Statistical Decision Theory. Springer,
+  New York, \doi{10.1007/978-1-4612-4946-7}
+
+\bibitem[{Li et~al.(2020)Li, Zhao, Botta, Ionescu, and Hu}]{Li2020COPOD}
+Li Z, Zhao Y, Botta N, et~al (2020) {COPOD}: copula-based outlier detection.
+  In: 2020 IEEE International Conference on Data Mining (ICDM), pp 1118--1123,
+  \doi{10.1109/ICDM50108.2020.00135}
+
+\bibitem[{Li et~al.(2023)Li, Zhao, Hu, Botta, Ionescu, and Chen}]{Li2023ECOD}
+Li Z, Zhao Y, Hu X, et~al (2023) {ECOD}: unsupervised outlier detection using
+  empirical cumulative distribution functions. IEEE Transactions on Knowledge
+  and Data Engineering 35(12):12181--12193. \doi{10.1109/TKDE.2022.3159580}
+
+\bibitem[{Liu et~al.(2008)Liu, Ting, and Zhou}]{Liu2008}
+Liu FT, Ting KM, Zhou ZH (2008) Isolation forest. In: 2008 Eighth IEEE
+  International Conference on Data Mining, pp 413--422,
+  \doi{10.1109/ICDM.2008.17}
+
+\bibitem[{Liu and Xie(2020)}]{Liu2020Cauchy}
+Liu Y, Xie J (2020) Cauchy combination test: a powerful test with analytic
+  p-value calculation under arbitrary dependency structures. Journal of the
+  American Statistical Association 115(529):393--402.
+  \doi{10.1080/01621459.2018.1554485}
+
+\bibitem[{Ma et~al.(2023)Ma, Wu, Xue, Yang, Zhou, Sheng, Xiong, and
+  Akoglu}]{Ma2023}
+Ma X, Wu J, Xue S, et~al (2023) A comprehensive survey on graph anomaly
+  detection with deep learning. IEEE Transactions on Knowledge and Data
+  Engineering 35(12):12012--12038. \doi{10.1109/TKDE.2021.3118815}
+
+\bibitem[{Matheron(1963)}]{Matheron1963}
+Matheron G (1963) Principles of geostatistics. Economic Geology
+  58(8):1246--1266. \doi{10.2113/gsecongeo.58.8.1246}
+
+\bibitem[{Oquab et~al.(2024)Oquab, Darcet, Moutakanni et~al.}]{Oquab2024}
+Oquab M, Darcet T, Moutakanni T, et~al (2024) {DINOv2}: learning robust visual
+  features without supervision. Transactions on Machine Learning Research
+  ArXiv:2304.07193
+
+\bibitem[{Pang et~al.(2022)Pang, Shen, Cao, and van~den Hengel}]{Pang2021}
+Pang G, Shen C, Cao L, et~al (2022) Deep learning for anomaly detection: a
+  review. ACM Computing Surveys 54(2):1--38. \doi{10.1145/3439950}
+
+\bibitem[{Roth et~al.(2022)Roth, Pemula, Zepeda, Sch{\"o}lkopf, Brox, and
+  Gehler}]{Roth2022}
+Roth K, Pemula L, Zepeda J, et~al (2022) Towards total recall in industrial
+  anomaly detection. In: 2022 IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR), pp 14298--14308,
+  \doi{10.1109/CVPR52688.2022.01392}
+
+\bibitem[{Rousseeuw and Croux(1993)}]{Rousseeuw1993}
+Rousseeuw PJ, Croux C (1993) Alternatives to the median absolute deviation.
+  Journal of the American Statistical Association 88(424):1273--1283.
+  \doi{10.1080/01621459.1993.10476408}
+
+\bibitem[{Ruff et~al.(2021)Ruff, Kauffmann, Vandermeulen, Montavon, Samek,
+  Kloft, Dietterich, and M{\"u}ller}]{Ruff2021}
+Ruff L, Kauffmann JR, Vandermeulen RA, et~al (2021) A unifying review of deep
+  and shallow anomaly detection. Proceedings of the IEEE 109(5):756--795.
+  \doi{10.1109/JPROC.2021.3052449}
+
+\bibitem[{Satterthwaite(1946)}]{Satterthwaite1946}
+Satterthwaite FE (1946) An approximate distribution of estimates of variance
+  components. Biometrics Bulletin 2(6):110--114. \doi{10.2307/3002019}
+
+\bibitem[{Schubert et~al.(2014)Schubert, Zimek, and Kriegel}]{Schubert2014}
+Schubert E, Zimek A, Kriegel HP (2014) Local outlier detection reconsidered: a
+  generalized view on locality with applications to spatial, video, and network
+  outlier detection. Data Mining and Knowledge Discovery 28(1):190--237.
+  \doi{10.1007/s10618-012-0300-z}
+
+\bibitem[{Shekhar et~al.(2003)Shekhar, Lu, and Zhang}]{Shekhar2003}
+Shekhar S, Lu CT, Zhang P (2003) A unified approach to detecting spatial
+  outliers. GeoInformatica 7(2):139--166. \doi{10.1023/A:1023455925009}
+
+\bibitem[{Song et~al.(2007)Song, Wu, Jermaine, and Ranka}]{Song2007}
+Song X, Wu M, Jermaine C, et~al (2007) Conditional anomaly detection. IEEE
+  Transactions on Knowledge and Data Engineering 19(5):631--645.
+  \doi{10.1109/TKDE.2007.1009}
+
+\bibitem[{Tsybakov(2009)}]{Tsybakov2009}
+Tsybakov AB (2009) Introduction to Nonparametric Estimation. Springer, New
+  York, \doi{10.1007/b13794}
+
+\bibitem[{Vovk and Wang(2020)}]{Vovk2020}
+Vovk V, Wang R (2020) Combining p-values via averaging. Biometrika
+  107(4):791--808. \doi{10.1093/biomet/asaa027}
+
+\bibitem[{Vovk et~al.(2005)Vovk, Gammerman, and Shafer}]{Vovk2005}
+Vovk V, Gammerman A, Shafer G (2005) Algorithmic Learning in a Random World.
+  Springer, New York, \doi{10.1007/b106715}
+
+\bibitem[{Zimek et~al.(2014)Zimek, Campello, and Sander}]{Zimek2014}
+Zimek A, Campello RJGB, Sander J (2014) Ensembles for unsupervised outlier
+  detection: challenges and research questions. ACM SIGKDD Explorations
+  Newsletter 15(1):11--22. \doi{10.1145/2594473.2594476}
+
+\end{thebibliography}

@@ -1,0 +1,491 @@
+{
+ "10.1214/22-AOS2244": {
+  "title": "Testing for outliers with conformal p-values",
+  "container": "The Annals of Statistics",
+  "year": 2023,
+  "vol": "51",
+  "issue": "1",
+  "page": "149-178",
+  "authors": [
+   [
+    "Bates",
+    "Stephen"
+   ],
+   [
+    "Cand\u00e8s",
+    "Emmanuel"
+   ],
+   [
+    "Lei",
+    "Lihua"
+   ],
+   [
+    "Romano",
+    "Yaniv"
+   ],
+   [
+    "Sesia",
+    "Matteo"
+   ]
+  ],
+  "publisher": "Institute of Mathematical Statistics"
+ },
+ "10.1080/01621459.2018.1554485": {
+  "title": "Cauchy Combination Test: A Powerful Test With Analytic\n                    <i>p</i>\n                    -Value Calculation Under Arbitrary Dependency Structures",
+  "container": "Journal of the American Statistical Association",
+  "year": 2019,
+  "vol": "115",
+  "issue": "529",
+  "page": "393-402",
+  "authors": [
+   [
+    "Liu",
+    "Yaowu"
+   ],
+   [
+    "Xie",
+    "Jun"
+   ]
+  ],
+  "publisher": "Informa UK Limited"
+ },
+ "10.1093/biomet/asaa027": {
+  "title": "Combining <i>p</i>-values via averaging",
+  "container": "Biometrika",
+  "year": 2020,
+  "vol": "107",
+  "issue": "4",
+  "page": "791-808",
+  "authors": [
+   [
+    "Vovk",
+    "Vladimir"
+   ],
+   [
+    "Wang",
+    "Ruodu"
+   ]
+  ],
+  "publisher": "Oxford University Press (OUP)"
+ },
+ "10.1109/TKDE.2022.3159580": {
+  "title": "ECOD: Unsupervised Outlier Detection Using Empirical Cumulative Distribution Functions",
+  "container": "IEEE Transactions on Knowledge and Data Engineering",
+  "year": 2023,
+  "vol": "35",
+  "issue": "12",
+  "page": "12181-12193",
+  "authors": [
+   [
+    "Li",
+    "Zheng"
+   ],
+   [
+    "Zhao",
+    "Yue"
+   ],
+   [
+    "Hu",
+    "Xiyang"
+   ],
+   [
+    "Botta",
+    "Nicola"
+   ],
+   [
+    "Ionescu",
+    "Cezar"
+   ],
+   [
+    "Chen",
+    "George H."
+   ]
+  ],
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+ },
+ "10.1109/ICDM50108.2020.00135": {
+  "title": "COPOD: Copula-Based Outlier Detection",
+  "container": "2020 IEEE International Conference on Data Mining (ICDM)",
+  "year": 2020,
+  "vol": null,
+  "issue": null,
+  "page": "1118-1123",
+  "authors": [
+   [
+    "Li",
+    "Zheng"
+   ],
+   [
+    "Zhao",
+    "Yue"
+   ],
+   [
+    "Botta",
+    "Nicola"
+   ],
+   [
+    "Ionescu",
+    "Cezar"
+   ],
+   [
+    "Hu",
+    "Xiyang"
+   ]
+  ],
+  "publisher": "IEEE"
+ },
+ "10.1016/0734-189X(86)90223-9": {
+  "title": "A note on the gradient of a multi-image",
+  "container": "Computer Vision, Graphics, and Image Processing",
+  "year": 1986,
+  "vol": "33",
+  "issue": "1",
+  "page": "116-125",
+  "authors": [
+   [
+    "Di Zenzo",
+    "Silvano"
+   ]
+  ],
+  "publisher": "Elsevier BV"
+ },
+ "10.1016/0734-189X(87)90043-0": {
+  "title": "Analyzing oriented patterns",
+  "container": "Computer Vision, Graphics, and Image Processing",
+  "year": 1987,
+  "vol": "37",
+  "issue": "3",
+  "page": "362-385",
+  "authors": [
+   [
+    "Kass",
+    "Michael"
+   ],
+   [
+    "Witkin",
+    "Andrew"
+   ]
+  ],
+  "publisher": "Elsevier BV"
+ },
+ "10.2307/3002019": {
+  "title": "An Approximate Distribution of Estimates of Variance Components",
+  "container": "Biometrics Bulletin",
+  "year": 1946,
+  "vol": "2",
+  "issue": "6",
+  "page": "110",
+  "authors": [
+   [
+    "Satterthwaite",
+    "F. E."
+   ]
+  ],
+  "publisher": "JSTOR"
+ },
+ "10.1109/TCOM.1967.1089532": {
+  "title": "The Divergence and Bhattacharyya Distance Measures in Signal Selection",
+  "container": "IEEE Transactions on Communications",
+  "year": 1967,
+  "vol": "15",
+  "issue": "1",
+  "page": "52-60",
+  "authors": [
+   [
+    "Kailath",
+    "T."
+   ]
+  ],
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+ },
+ "10.1002/9781119115151": {
+  "title": "Statistics for Spatial Data",
+  "container": "Wiley Series in Probability and Statistics",
+  "year": 1993,
+  "vol": null,
+  "issue": null,
+  "page": null,
+  "authors": [
+   [
+    "Cressie",
+    "Noel A. C."
+   ]
+  ],
+  "publisher": "Wiley"
+ },
+ "10.1007/s10618-015-0444-8": {
+  "title": "On the evaluation of unsupervised outlier detection: measures, datasets, and an empirical study",
+  "container": "Data Mining and Knowledge Discovery",
+  "year": 2016,
+  "vol": "30",
+  "issue": "4",
+  "page": "891-927",
+  "authors": [
+   [
+    "Campos",
+    "Guilherme O."
+   ],
+   [
+    "Zimek",
+    "Arthur"
+   ],
+   [
+    "Sander",
+    "J\u00f6rg"
+   ],
+   [
+    "Campello",
+    "Ricardo J. G. B."
+   ],
+   [
+    "Micenkov\u00e1",
+    "Barbora"
+   ],
+   [
+    "Schubert",
+    "Erich"
+   ],
+   [
+    "Assent",
+    "Ira"
+   ],
+   [
+    "Houle",
+    "Michael E."
+   ]
+  ],
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "10.1145/2594473.2594476": {
+  "title": "Ensembles for unsupervised outlier detection",
+  "container": "ACM SIGKDD Explorations Newsletter",
+  "year": 2014,
+  "vol": "15",
+  "issue": "1",
+  "page": "11-22",
+  "authors": [
+   [
+    "Zimek",
+    "Arthur"
+   ],
+   [
+    "Campello",
+    "Ricardo J.G.B."
+   ],
+   [
+    "Sander",
+    "J\u00f6rg"
+   ]
+  ],
+  "publisher": "Association for Computing Machinery (ACM)"
+ },
+ "10.1109/CVPR.2019.00982": {
+  "title": "MVTec AD \u2014 A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection",
+  "container": "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "year": 2019,
+  "vol": null,
+  "issue": null,
+  "page": "9584-9592",
+  "authors": [
+   [
+    "Bergmann",
+    "Paul"
+   ],
+   [
+    "Fauser",
+    "Michael"
+   ],
+   [
+    "Sattlegger",
+    "David"
+   ],
+   [
+    "Steger",
+    "Carsten"
+   ]
+  ],
+  "publisher": "IEEE"
+ },
+ "10.1007/b13794": {
+  "title": "Introduction to Nonparametric Estimation",
+  "container": "Springer Series in Statistics",
+  "year": 2009,
+  "vol": null,
+  "issue": null,
+  "page": null,
+  "authors": [
+   [
+    "Tsybakov",
+    "Alexandre B."
+   ]
+  ],
+  "publisher": "Springer New York"
+ },
+ "10.1007/b106715": {
+  "title": "Algorithmic Learning in a Random World",
+  "container": "",
+  "year": 2005,
+  "vol": null,
+  "issue": null,
+  "page": null,
+  "authors": [],
+  "publisher": "Springer-Verlag"
+ },
+ "10.1201/9780429246593": {
+  "title": "An Introduction to the Bootstrap",
+  "container": "",
+  "year": 1994,
+  "vol": null,
+  "issue": null,
+  "page": null,
+  "authors": [
+   [
+    "Efron",
+    "Bradley"
+   ],
+   [
+    "Tibshirani",
+    "R.J."
+   ]
+  ],
+  "publisher": "Chapman and Hall/CRC"
+ },
+ "10.1080/03610929708831995": {
+  "title": "A spatial scan statistic",
+  "container": "Communications in Statistics - Theory and Methods",
+  "year": 1997,
+  "vol": "26",
+  "issue": "6",
+  "page": "1481-1496",
+  "authors": [
+   [
+    "Kulldorff",
+    "Martin"
+   ]
+  ],
+  "publisher": "Informa UK Limited"
+ },
+ "10.2113/gsecongeo.58.8.1246": {
+  "title": "Principles of geostatistics",
+  "container": "Economic Geology",
+  "year": 1963,
+  "vol": "58",
+  "issue": "8",
+  "page": "1246-1266",
+  "authors": [
+   [
+    "Matheron",
+    "Georges"
+   ]
+  ],
+  "publisher": "Society of Economic Geologists, Inc."
+ },
+ "10.1007/978-1-4612-4946-7": {
+  "title": "Asymptotic Methods in Statistical Decision Theory",
+  "container": "Springer Series in Statistics",
+  "year": 1986,
+  "vol": null,
+  "issue": null,
+  "page": null,
+  "authors": [
+   [
+    "Cam",
+    "Lucien Le"
+   ]
+  ],
+  "publisher": "Springer New York"
+ },
+ "10.1214/10-AOS839": {
+  "title": "Detection of an anomalous cluster in a network",
+  "container": "The Annals of Statistics",
+  "year": 2011,
+  "vol": "39",
+  "issue": "1",
+  "page": "278-304",
+  "authors": [
+   [
+    "Arias-Castro",
+    "Ery"
+   ],
+   [
+    "Cand\u00e8s",
+    "Emmanuel J."
+   ],
+   [
+    "Durand",
+    "Arnaud"
+   ]
+  ],
+  "publisher": "Institute of Mathematical Statistics"
+ },
+ "10.1214/10-AOS817": {
+  "title": "On combinatorial testing problems",
+  "container": "The Annals of Statistics",
+  "year": 2010,
+  "vol": "38",
+  "issue": "5",
+  "page": "3063-3092",
+  "authors": [
+   [
+    "Addario-Berry",
+    "Louigi"
+   ],
+   [
+    "Broutin",
+    "Nicolas"
+   ],
+   [
+    "Devroye",
+    "Luc"
+   ],
+   [
+    "Lugosi",
+    "G\u00e1bor"
+   ]
+  ],
+  "publisher": "Institute of Mathematical Statistics"
+ },
+ "10.1109/TKDE.2021.3118815": {
+  "title": "A Comprehensive Survey on Graph Anomaly Detection With Deep Learning",
+  "container": "IEEE Transactions on Knowledge and Data Engineering",
+  "year": 2023,
+  "vol": "35",
+  "issue": "12",
+  "page": "12012-12038",
+  "authors": [
+   [
+    "Ma",
+    "Xiaoxiao"
+   ],
+   [
+    "Wu",
+    "Jia"
+   ],
+   [
+    "Xue",
+    "Shan"
+   ],
+   [
+    "Yang",
+    "Jian"
+   ],
+   [
+    "Zhou",
+    "Chuan"
+   ],
+   [
+    "Sheng",
+    "Quan Z."
+   ],
+   [
+    "Xiong",
+    "Hui"
+   ],
+   [
+    "Akoglu",
+    "Leman"
+   ]
+  ],
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+ }
+}

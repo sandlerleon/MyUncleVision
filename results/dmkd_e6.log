@@ -1,0 +1,12 @@
+G4 ref noise 0.08 -> test noise 0.16 done 1.1 s/lattice
+G4 ref noise 0.08 -> test noise 0.08 (no shift) done 1.2 s/lattice
+G5 ref kappa=4 -> test kappa=16 done 1.2 s/lattice
+G5 ref kappa=16 -> test kappa=4 done 1.1 s/lattice
+G4 contaminated reference done 1.2 s/lattice
+G5 kappa=4 contaminated reference done 1.2 s/lattice
+G4 ref noise 0.08 -> test noise 0.16 DACF worst 0.129  global minp 0.145  KBS 0.148  fpr DACF@0.01 0.0141  DACF-global@0.01 0.0154
+G4 ref noise 0.08 -> test noise 0.08 (no shift) DACF worst 0.108  global minp 0.129  KBS 0.148  fpr DACF@0.01 0.0144  DACF-global@0.01 0.0145
+G5 ref kappa=4 -> test kappa=16 DACF worst 0.587  global minp 0.641  KBS 0.205  fpr DACF@0.01 0.0059  DACF-global@0.01 0.0071
+G5 ref kappa=16 -> test kappa=4 DACF worst 0.371  global minp 0.474  KBS 0.207  fpr DACF@0.01 0.0093  DACF-global@0.01 0.0053
+G4 contaminated reference DACF worst 0.102  global minp 0.111  KBS 0.139  fpr DACF@0.01 0.0058  DACF-global@0.01 0.0073
+G5 kappa=4 contaminated reference DACF worst 0.336  global minp 0.433  KBS 0.173  fpr DACF@0.01 0.0085  DACF-global@0.01 0.0068

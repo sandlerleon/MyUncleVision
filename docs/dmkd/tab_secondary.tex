@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Frozen synthetic test, secondary conditions (30 lattices each): worst-type AP (feature, shuffled), and false-alarm rate of the DACF alarm at nominal $\alpha=0.01$ on held-out anomaly-free lattices, with the Bonferroni alarm for comparison.}\label{tab:secondary}
+\centering\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Method & G1 (isotropic) & G2 (heterogeneous)\\
+\midrule
+DACF & 0.48 & 0.16\\
+min-$p$ F,C,O global & 0.64 & 0.11\\
+max(IF, Shekhar) & 0.73 & 0.14\\
+Fisher F,C,O cond. & 0.26 & 0.20\\
+contextual LOF & 0.23 & 0.04\\
+\midrule
+\multicolumn{3}{l}{False-alarm rate at $\alpha=0.01$ (DACF / Bonferroni):}\\
+\multicolumn{3}{l}{G3 0.0197 / 0.0145; G4 0.0117 / 0.0096; G5 0.0072 / 0.0081; G1 0.0094 / 0.0059; G2 0.0119 / 0.0149}\\
+\bottomrule
+\end{tabular}
+\end{table}

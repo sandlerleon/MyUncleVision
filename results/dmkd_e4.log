@@ -1,0 +1,23 @@
+G5 kappa=0 rotation done 1.8 s/lattice
+G5 kappa=1 rotation done 1.7 s/lattice
+G5 kappa=2 rotation done 1.9 s/lattice
+G5 kappa=4 rotation done 1.8 s/lattice
+G5 kappa=8 rotation done 1.8 s/lattice
+G5 kappa=16 rotation done 1.8 s/lattice
+G5 kappa=4 rotation b=4 done 1.9 s/lattice
+G5 kappa=4 rotation b=8 done 1.8 s/lattice
+G5 kappa=4 rotation b=10 done 0.7 s/lattice
+G5 kappa=4 reflection+translation done 0.7 s/lattice
+G5 kappa=16 reflection+translation done 0.7 s/lattice
+G5 kappa=0 rotation {'feature': 0.455, 'shuffle': 0.555, 'rotation': 0.583} {'pred': 0.657735, 'rho_theta': 0.028535368884381462}
+G5 kappa=1 rotation {'feature': 0.479, 'shuffle': 0.598, 'rotation': 0.691} {'pred': 0.788375, 'rho_theta': 0.10024939962887233}
+G5 kappa=2 rotation {'feature': 0.454, 'shuffle': 0.761, 'rotation': 0.835} {'pred': 0.9258, 'rho_theta': 0.26727390599148715}
+G5 kappa=4 rotation {'feature': 0.56, 'shuffle': 0.821, 'rotation': 0.93} {'pred': 0.984155, 'rho_theta': 0.4867617663719466}
+G5 kappa=8 rotation {'feature': 0.528, 'shuffle': 0.875, 'rotation': 0.963} {'pred': 0.99693, 'rho_theta': 0.6644564969283095}
+G5 kappa=16 rotation {'feature': 0.532, 'shuffle': 0.886, 'rotation': 0.975} {'pred': 0.99959, 'rho_theta': 0.7979781012041404}
+G5 kappa=4 rotation b=4 {'feature': 0.573, 'shuffle': 0.869, 'rotation': 0.884} None
+G5 kappa=4 rotation b=8 {'feature': 0.476, 'shuffle': 0.807, 'rotation': 0.911} None
+G5 kappa=4 rotation b=10 {'feature': 0.498, 'shuffle': 0.786} None
+G5 kappa=4 reflection+translation {'feature': 0.485, 'shuffle': 0.814, 'reflection': 0.856, 'translation': 0.622} None
+G5 kappa=16 reflection+translation {'feature': 0.471, 'shuffle': 0.909, 'reflection': 0.845, 'translation': 0.647} None
+{'kappa=4': {'wall_share_sites': 0.235546875, 'wall_share_top3': 0.2903225806451612}, 'kappa=16': {'wall_share_sites': 0.235546875, 'wall_share_top3': 0.5919354838709676}}

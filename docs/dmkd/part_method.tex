@@ -1,0 +1,20 @@
+\section{Method: context-calibrated multichannel fusion}\label{sec:method}
+The analysis suggests a detector with one channel per kind of anomaly, each calibrated against anomaly-free reference data, and a fusion that keeps every channel's detections while controlling the overall false-alarm rate. We call the combination \emph{dependence-aware contextual fusion} (DACF); its ingredients are individually established (conformal and Mondrian calibration \citep{Vovk2005,Bates2023}, $p$-value combination \citep{Vovk2020,Liu2020Cauchy}, structure tensors \citep{DiZenzo1986}), and the claim of novelty is restricted to their combination for structured anomalies, the orientation channel on embedding fields, and the analysis that tells which channels are needed and when calibration conditional on context helps.
+
+\subsection{Channels}
+\begin{description}
+\item[F (feature rarity).] On the synthetic lattices, an isolation forest \citep{Liu2008} fitted on the embeddings of the lattice under test (chosen on development data over a nearest-neighbour distance to a reference memory bank, Section~\ref{sec:protocol}). On images, one minus the largest cosine similarity of a patch embedding to a bank of 10\% of the training patches, i.e.\ the training-free nearest-neighbour score of PatchCore and AnomalyDINO without coreset selection \citep{Roth2022,Damm2025}.
+\item[C (context).] The contrast $\|u_i-\bar u_{N_8(i)}\|$ of Eq.~\eqref{eq:contrast} with uniform weights over the eight neighbours. For aligned images we add a positional channel $P$: one minus the largest cosine similarity to the training patches within Chebyshev radius two of the same grid position, which scores an ordinary embedding in an unusual place.
+\item[O (orientation).] $O_i=-X_i$ of Theorem~\ref{thm:orient}, with central differences, a $3\times3$ smoothing of $J$, and the context summed over the annulus between Chebyshev radii 3 and 7.
+\end{description}
+On images a global channel $G$, one minus the largest cosine similarity of the image's mean patch embedding to those of the training images, covers anomalies of composition that no single patch reveals.
+
+\subsection{Calibration}
+For channel $k$, let $s_k(j)$, $j\in\mathcal R_k$, be the scores of the sites of anomaly-free calibration structures. The \emph{global} $p$-value of a test site is the conformal upper-tail $p_k(i)=(1+\#\{j:s_k(j)\ge s_k(i)\})/(|\mathcal R_k|+1)$ \citep{Bates2023}. The \emph{context-conditional} $p$-value first standardises scores by the median and the median absolute deviation of the calibration sites of the same context stratum \citep{Rousseeuw1993} and then applies the pooled empirical tail. On lattices the context of a site is the local median of the contrast over a $15\times15$ window, cut into five quantile strata of the calibration data; on aligned images it is the position, in strata of $4\times4$ grid positions. On images, where the image-level statistics need finer tails than the calibration set provides, the empirical tail is extended beyond its top 10\% by an exponential fit.
+
+\subsection{Fusion and alarm calibration}
+The fused statistic of a site is $m_i=\min_k p_k(i)$ over the channels, and its alarm $p$-value is the dependence-aware
+\begin{equation}\label{eq:dacf}
+p^{\mathrm{joint}}_i=\widehat{\Pr}_0\Bigl(\min_k P_k\le m_i\Bigr),
+\end{equation}
+estimated on a second, held-out set of anomaly-free structures; for two channels it equals $2m_i-C_0(m_i,m_i)$ with $C_0$ the null copula of the channel $p$-values. By Lemma~\ref{lem:rank}, Eq.~\eqref{eq:dacf} sets the false-alarm rate but not the ranking; rankings change only through context-conditional calibration. Image-level detection uses $t=\min$ over patches and patch channels of the conditional $p$-values, calibrates $t$ and $G$ on cross-fitted training images, and combines the two image-level $p$-values by Eq.~\eqref{eq:dacf}. The cost is linear in the number of sites for $C$ and $O$, and dominated by the nearest-neighbour or isolation-forest computations of $F$.
