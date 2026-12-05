@@ -1,0 +1,44 @@
+{
+ "created_utc": "2026-12-05 17:27:42",
+ "config": {
+  "bank_fraction": 0.1,
+  "pos_radius": 2,
+  "stratum": 4,
+  "tail_fraction": 0.1,
+  "o_rin": 3,
+  "o_rout": 7,
+  "seed": 0
+ },
+ "categories": [
+  "breakfast_box",
+  "juice_bottle",
+  "pushpins",
+  "screw_bag",
+  "splicing_connectors"
+ ],
+ "patch_channels": [
+  "F",
+  "P",
+  "C"
+ ],
+ "image_channel": "G",
+ "primary_endpoint": "mean over categories of the worst-type (logical, structural) image AUROC of DACF",
+ "comparators": [
+  "F alone (max patch)",
+  "max-rank (F, C) global [KBS-style]",
+  "patch-min FPC global",
+  "P alone (max patch)",
+  "G alone (global kNN)",
+  "fisher FPC conditional",
+  "cauchy FPC conditional",
+  "ECOD (patch tokens, max)",
+  "isolation forest (patch tokens, max)"
+ ],
+ "success_criteria": {
+  "L1": "mean over the five categories of the worst-type image AUROC of DACF exceeds that of F alone (PatchCore-like), category-stratified paired bootstrap 95% interval above zero",
+  "L2": "DACF worst-type image AUROC exceeds that of max-rank (F, C) global [the earlier study's rule], interval above zero",
+  "L3": "position-conditional calibration does not reduce the mean worst-type AUROC relative to global calibration (patch-min FPC) by more than 0.01"
+ },
+ "code_sha256": "88fe7f1def0b9ea0c552afe25e3eac600ddaa491b7a22d8a3a545fd0f6c35268",
+ "backbone": "timm vit_small_patch14_dinov2.lvd142m, final-layer patch tokens, L2-normalised, ~1024 patches per image"
+}
